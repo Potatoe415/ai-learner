@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
-import { Cap, Loop, Plug, Ward } from "./characters";
-import { Arrow, Check, Close, Star } from "./icons";
+import { Loop, ZoneMascot } from "./characters";
+import { Arrow, Check, Close } from "./icons";
+import ModuleOverview from "./ModuleOverview";
 import { ModuleBadge } from "./badges";
 import BadgeCelebration from "./BadgeCelebration";
-import { getModule, getZone, isOptionalUnit, requiredUnitsOf, unitsOf, type UnitKind, type Zone } from "@/lib/curriculum";
+import { getModule, getZone, isOptionalUnit, requiredUnitsOf, unitsOf, type UnitKind } from "@/lib/curriculum";
 import { LESSONS, unitContent, type ConceptQuiz, type LessonContent } from "@/lib/lessons";
 import { DeliverableStepView, LabStepView, CaseStudyStep, ReadingStep } from "./LessonSteps";
 import { useProgress } from "@/lib/progress";
@@ -73,8 +74,8 @@ function Concept({ quiz, module, unit, onSolved, onDone }: { quiz: ConceptQuiz; 
               <div style={{ background: "#DCEFEE" }}><span className="eyebrow" style={{ color: "var(--ink)" }}>{quiz.solved.with.label}</span><strong>{quiz.solved.with.title}</strong><span className="t">{quiz.solved.with.text}</span></div>
             </div>
             <div className="row between" style={{ gap: 16 }}>
-              <span className="pill gold" style={{ minHeight: 48, fontSize: 17, fontWeight: 800 }}><Star fill="#fff" size={20} />+{p.unitValue(module, unit)} points</span>
-              <button type="button" className="cta dark" onClick={onDone}>{quiz.next} <Arrow color="#F7F3EA" /></button>
+              <span className="pill gold" style={{ fontSize: 17 }}>+{p.unitValue(module, unit)} points</span>
+              <button type="button" className="cta dark" onClick={onDone}>{quiz.next} <Arrow color="currentColor" /></button>
             </div>
           </section>
         )}
@@ -106,16 +107,14 @@ function UnitBody({ content, kind, ...props }: UnitProps) {
   return null;
 }
 
-const Mascot = ({ who }: { who: Zone["mascot"] }) =>
-  who === "Plug" ? <Plug size={LESSON_MASCOT} /> : who === "Ward" ? <Ward size={LESSON_MASCOT} /> : who === "Cap" ? <Cap size={LESSON_MASCOT} /> : <Loop size={LESSON_MASCOT} />;
-
 const noop = () => {};
 
-/** Reads `?unit=N` (links from the trail's unit list). Needs a Suspense boundary on a static page. */
+/** Reads `?unit=N`: without it, the module page (badge and unit list); with it, that unit. Needs a Suspense boundary on a static page. */
 export function LessonFromUrl({ module }: { module: number }) {
   const raw = useSearchParams().get("unit");
   const n = raw !== null && /^\d$/.test(raw) ? Number(raw) : null;
-  return <LessonView module={module} startUnit={n !== null && n < unitsOf(module).length ? n : null} />;
+  if (n === null || n >= unitsOf(module).length) return <ModuleOverview module={module} />;
+  return <LessonView module={module} startUnit={n} />;
 }
 
 export default function LessonView({ module, startUnit }: { module: number; startUnit: number | null }) {
@@ -158,7 +157,7 @@ export default function LessonView({ module, startUnit }: { module: number; star
     <div className="row" style={{ gap: 12 }}>
       {unit > 0 && <button type="button" className="btn-ghost" onClick={() => go(unit - 1)}>← Previous unit</button>}
       {unit < units.length - 1 && (
-        <button type="button" className="cta dark" onClick={() => go(unit + 1)}>Next: {units[unit + 1]}{isOptionalUnit(module, unit + 1) ? " (optional)" : ""} <Arrow color="#F7F3EA" /></button>
+        <button type="button" className="cta dark" onClick={() => go(unit + 1)}>Next: {units[unit + 1]}{isOptionalUnit(module, unit + 1) ? " (optional)" : ""} <Arrow color="currentColor" /></button>
       )}
     </div>
   );
@@ -178,8 +177,8 @@ export default function LessonView({ module, startUnit }: { module: number; star
           <div className="seg">{units.map((s, i) => <i key={s} style={i <= unit || p.isUnitDone(module, i) ? { background: color } : undefined} />)}</div>
           <div className="seg labels">{units.map((s, i) => <span key={s} style={i === unit ? { color: "var(--ink)", fontWeight: 700 } : undefined}>{s}{isOptionalUnit(module, i) && <span className="optional-tag">Optional</span>}</span>)}</div>
         </div>
-        {!unitDone && <span className="pill gold" style={{ fontWeight: 800 }}>+{points} {optional ? "bonus points" : "points at stake"}</span>}
-        <Link href="/trail" className="close" aria-label="Leave the module and go back to the trail"><Close /></Link>
+        {!unitDone && <span className="pill gold">+{points} {optional ? "bonus points" : "points at stake"}</span>}
+        <Link href={`/module/${module}`} className="close" aria-label="Leave the unit and go back to the module"><Close /></Link>
       </header>
 
       {moduleDone && unit === units.length - 1 && (
@@ -190,7 +189,7 @@ export default function LessonView({ module, startUnit }: { module: number; star
             <strong>{mod.badge.name}</strong>
             <span>You are level {p.rank.n} · {p.rank.name}.</span>
           </div>
-          <Link href="/trail" className="cta dark">Back to the trail <Arrow color="#F7F3EA" /></Link>
+          <Link href="/trail" className="cta dark">Back to the trail <Arrow color="currentColor" /></Link>
         </section>
       )}
 
@@ -208,7 +207,7 @@ export default function LessonView({ module, startUnit }: { module: number; star
           <>
             <div className="mascot sticky" style={{ flex: "0 1 180px" }}>
               <div className="bubble white">{bubbleOf(content, kind)}</div>
-              {zone.mascot === "Loop" ? <Loop size={LESSON_MASCOT} mood={unitDone ? "cheer" : "think"} /> : <Mascot who={zone.mascot} />}
+              {zone.mascot === "Loop" ? <Loop size={LESSON_MASCOT} mood={unitDone ? "cheer" : "think"} /> : <ZoneMascot who={zone.mascot} size={LESSON_MASCOT} />}
             </div>
             <div key={unit} style={{ flex: "1 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
               {optional && (

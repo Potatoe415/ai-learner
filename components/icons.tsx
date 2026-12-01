@@ -13,9 +13,6 @@ export const Close = () => (
 export const Lock = ({ size = 16, color = "#56617A" }: { size?: number; color?: string }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3" fill={color} /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" /></svg>
 );
-export const Star = ({ fill = "#F2B134", size = 18 }: { fill?: string; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" fill={fill} stroke="#1A2233" strokeWidth="1.8" strokeLinejoin="round" /></svg>
-);
 export const Flag = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: "none" }}><path d="M6 21V4M6 5h12l-3 4 3 4H6" fill="none" stroke="#1A2233" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );

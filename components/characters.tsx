@@ -45,3 +45,8 @@ export function Cap({ size = 120 }: { size?: number }) {
 export function Nimbus({ size = 120 }: { size?: number }) {
   return <Character id="character-nimbus" src="/characters/nimbus.png" alt="Nimbus, the cloud who lights the trail" size={size} />;
 }
+
+/** The guide of a zone (`Zone["mascot"]` in lib/curriculum.ts). */
+export function ZoneMascot({ who, size = 120 }: { who: "Plug" | "Ward" | "Cap" | "Loop"; size?: number }) {
+  return who === "Plug" ? <Plug size={size} /> : who === "Ward" ? <Ward size={size} /> : who === "Cap" ? <Cap size={size} /> : <Loop size={size} />;
+}

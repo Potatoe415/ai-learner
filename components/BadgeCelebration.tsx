@@ -54,8 +54,7 @@ export default function BadgeCelebration({ module, name, onClose }: { module: nu
       </div>
       <div className="celebrate-card" role="status" aria-live="assertive">
         <div className="celebrate-badge"><ModuleBadge module={module} earned size={180} /></div>
-        <span className="eyebrow">Badge earned</span>
-        <strong className="display">Congratulations!</strong>
+                <strong className="display">Congratulations!</strong>
         <span>You earned the <b>{name}</b> badge.</span>
       </div>
     </div>

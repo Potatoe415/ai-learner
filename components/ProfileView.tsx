@@ -36,17 +36,17 @@ export default function ProfileView() {
         <section className="profile">
           <div className="avatar"><Loop size={140} /></div>
           <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 12 }}>
-            <span className="eyebrow" style={{ color: p.rank.color, fontSize: 14, letterSpacing: "0.12em" }}>Level {p.rank.n} of {RANKS.length - 1}</span>
+            <span className="tag" style={{ color: "var(--brand)" }}>Level {p.rank.n} of {RANKS.length - 1}</span>
             <h1 className="display" style={{ fontSize: "clamp(32px, 4.4vw, 48px)", lineHeight: 1.04 }}>{p.rank.name}</h1>
             <p style={{ fontSize: 17, lineHeight: 1.5, color: "var(--body)" }}>{p.rank.blurb}</p>
             <div className="row" style={{ gap: 16 }}>
-              {!trailDone && <Link href={`/module/${p.currentModule}`} className="cta dark" style={{ minHeight: 52, fontSize: 17, padding: "0 24px" }}>Resume module {p.currentModule} <Arrow size={18} color="#F7F3EA" /></Link>}
+              {!trailDone && <Link href={`/module/${p.currentModule}`} className="cta">Continue module {p.currentModule}</Link>}
             </div>
           </div>
         </section>
 
         <aside className="rankcard">
-          <span className="eyebrow" style={{ color: "var(--ink)", fontSize: 15 }}>Your level</span>
+          <h2 style={{ fontSize: 18 }}>Your level</h2>
           <RankInsignia n={p.rank.n} name={p.rank.name} color={p.rank.color} />
           <div className="stats">
             <div><b>{badges}</b><span>Badges</span></div>
@@ -55,7 +55,7 @@ export default function ProfileView() {
           </div>
           {next ? (
             <div className="nextrank">
-              <div className="ring" style={{ background: `conic-gradient(var(--teal) ${pct * 3.6}deg, #E3DED1 0)` }} aria-hidden="true"><span>{next.n}</span></div>
+              <div className="ring" style={{ background: `conic-gradient(var(--success) ${pct * 3.6}deg, #E3E8EF 0)` }} aria-hidden="true"><span>{next.n}</span></div>
               <p>
                 Earn {needBadges > 0 && <><b>{needBadges}</b> more {needBadges === 1 ? "badge" : "badges"}</>}
                 {needBadges > 0 && needPoints > 0 && " and "}
@@ -69,7 +69,7 @@ export default function ProfileView() {
       </div>
 
       <section style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <h2 className="display" style={{ fontSize: 32, letterSpacing: "-0.015em" }}>Levels</h2>
+        <h2 className="display" style={{ fontSize: 26, letterSpacing: "-0.015em" }}>Levels</h2>
         <ol className="ranks">
           {RANKS.map((r) => {
             const reached = r.n <= p.rank.n;
@@ -80,7 +80,7 @@ export default function ProfileView() {
                   <strong>Level {r.n} · {r.name}</strong>
                   <span>{r.n === 0 ? "Where everyone starts." : `${r.badges} ${r.badges === 1 ? "badge" : "badges"} and ${fmt(r.points)} points`}</span>
                 </div>
-                {reached && <Check size={22} color="#0A5E5D" w={3.2} />}
+                {reached && <Check size={22} color="#1F7A6F" w={3.2} />}
               </li>
             );
           })}
@@ -89,21 +89,21 @@ export default function ProfileView() {
 
       <section style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div className="row between" style={{ alignItems: "baseline", gap: 8 }}>
-          <h2 className="display" style={{ fontSize: 32, letterSpacing: "-0.015em" }}>Badges</h2>
-          <span style={{ fontSize: 16, fontWeight: 700, color: "var(--muted)" }}>{badges} earned out of {MODULES.length}</span>
+          <h2 className="display" style={{ fontSize: 26, letterSpacing: "-0.015em" }}>Badges</h2>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>{badges} of {MODULES.length} earned</span>
         </div>
         <div className="grid-badges">
           {MODULES.map((m) => {
             const earned = p.isModuleDone(m.n);
             const date = p.badgeDate(m.n);
             return (
-              <article key={m.n} className="badge" style={{ background: earned ? "#fff" : "#F1EDE2", borderColor: earned ? "#1A2233" : "#CFC8B8" }}>
+              <article key={m.n} className="badge" style={{ background: earned ? "#fff" : "rgba(255, 255, 255, 0.5)", boxShadow: earned ? undefined : "none" }}>
                 <ModuleBadge module={m.n} earned={earned} />
-                <span className="eyebrow" style={{ marginTop: 6, fontSize: 13 }}>Module {m.n}</span>
-                <span className="badge nm" style={{ border: 0, padding: 0 }}>{m.badge.name}</span>
+                <span className="tag" style={{ marginTop: 6, color: "var(--muted)" }}>Module {m.n}</span>
+                <span className="nm">{m.badge.name}</span>
                 <span className="how">{m.badge.how}</span>
                 {earned ? (
-                  <span className="status" style={{ color: "#0A5E5D" }}><Check size={16} color="#0A5E5D" w={3.2} />+{fmt(p.modulePoints(m.n))} points{date ? ` · ${fmtDate(date)}` : ""}</span>
+                  <span className="status" style={{ color: "#1F7A6F" }}><Check size={16} color="#1F7A6F" w={3.2} />+{fmt(p.modulePoints(m.n))} points{date ? ` · ${fmtDate(date)}` : ""}</span>
                 ) : (
                   <span className="status" style={{ color: "var(--muted)" }}><Lock />Not earned yet</span>
                 )}
@@ -115,7 +115,7 @@ export default function ProfileView() {
 
       <section style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <h2 className="display" style={{ fontSize: 32, letterSpacing: "-0.015em" }}>Your executive file</h2>
+          <h2 className="display" style={{ fontSize: 26, letterSpacing: "-0.015em" }}>Your executive file</h2>
           <p style={{ fontSize: 17, lineHeight: 1.5, color: "var(--body)", maxWidth: 720, textWrap: "pretty" }}>Badges are fun, but deliverables are useful: three templates you fill in for your own company.</p>
         </div>
         <div className="grid-badges" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
@@ -128,7 +128,7 @@ export default function ProfileView() {
                   <span className="display" style={{ fontSize: 21, lineHeight: 1.15, letterSpacing: 0 }}>{d.title}</span>
                 </div>
                 <span style={{ fontSize: 15, lineHeight: 1.45, color: "var(--body)" }}>{d.desc}</span>
-                <Link href={`/module/${d.module}?unit=3`} className="status" style={{ color: "#0A5E5D", marginTop: 0 }}>{open ? <Check size={16} color="#0A5E5D" w={3.2} /> : <Arrow size={16} color="#0A5E5D" />}Open the template (module {d.module})</Link>
+                <Link href={`/module/${d.module}?unit=3`} className="status" style={{ color: "#1F7A6F", marginTop: 0 }}>{open ? <Check size={16} color="#1F7A6F" w={3.2} /> : <Arrow size={16} color="#1F7A6F" />}Open the template (module {d.module})</Link>
               </article>
             );
           })}

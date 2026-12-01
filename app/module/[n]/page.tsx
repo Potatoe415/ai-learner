@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import LessonView, { LessonFromUrl } from "@/components/LessonView";
+import { LessonFromUrl } from "@/components/LessonView";
+import ModuleOverview from "@/components/ModuleOverview";
 import { MODULES, getModule } from "@/lib/curriculum";
 
 export const dynamicParams = false;
@@ -14,7 +15,7 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
   const module = Number(n);
   if (!Number.isInteger(module) || !getModule(module)) notFound();
   return (
-    <Suspense fallback={<LessonView module={module} startUnit={null} />}>
+    <Suspense fallback={<ModuleOverview module={module} />}>
       <LessonFromUrl module={module} />
     </Suspense>
   );

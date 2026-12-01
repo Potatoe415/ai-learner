@@ -11,21 +11,19 @@ const GLYPHS: Record<number, { d: string; fill: string; stroke: string }> = {
   8: { d: "M44 29l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L44 53l-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5Z", fill: "#F2B134", stroke: "#1A2233" },
 };
 
-/** Hexagonal module badge; greyed until earned, with a green seal once earned (as on Trailhead). */
+/** Round medallion badge, as in Petit Path: coloured ring, light centre, the module glyph. Grey and faded until earned. */
 export function ModuleBadge({ module, earned, size = 92 }: { module: number; earned: boolean; size?: number }) {
   const g = GLYPHS[module];
+  // Gold ring (module 8) needs a dark glyph; the others draw the glyph in the ring colour.
+  const ink = g.stroke === "#fff" ? g.fill : g.stroke;
   return (
-    <span className="mbadge" style={{ width: size, height: size }}>
+    <span className={`mbadge ${earned ? "" : "locked"}`} style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 88 88" aria-hidden="true">
-        <path d="M44 4L80 24V62L44 84L8 62V24Z" fill={earned ? g.fill : "#E3DED1"} stroke={earned ? "#1A2233" : "#8A92A6"} strokeWidth="3.5" strokeLinejoin="round" />
-        <path d={g.d} fill="none" stroke={earned ? g.stroke : "#8A92A6"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="44" cy="44" r="40" fill={g.fill} />
+        <circle cx="44" cy="44" r="31" fill="#FDF8F0" />
+        <path d="M18 30a29 29 0 0 1 14-14" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="4" strokeLinecap="round" />
+        <path d={g.d} fill="none" stroke={ink} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {earned && (
-        <svg className="seal" width={Math.round(size * 0.36)} height={Math.round(size * 0.36)} viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#0A7D4D" stroke="#fff" strokeWidth="2" />
-          <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
     </span>
   );
 }
@@ -39,17 +37,17 @@ const starPath = (cx: number, cy: number, r: number) => {
   return `M${pts.join("L")}Z`;
 };
 
-/** Hexagonal rank insignia: the level number, one star per level, the rank name on a ribbon. */
+/** Round rank insignia (matches the module medallions): the level number, one star per level, the rank name on a ribbon. */
 export function RankInsignia({ n, name, color, size = 180 }: { n: number; name: string; color: string; size?: number }) {
   const stars = Array.from({ length: n }, (_, i) => 100 + (i - (n - 1) / 2) * 26);
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label={`Level ${n}: ${name}`}>
-      <path d="M100 8L184 54V146L100 192L16 146V54Z" fill={color} stroke="#1A2233" strokeWidth="6" strokeLinejoin="round" />
-      <path d="M100 26L168 64V136L100 174L32 136V64Z" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="3" />
+      <circle cx="100" cy="100" r="92" fill={color} />
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="3" />
       <text x="100" y="78" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="800" fontSize="40" fill="#fff">{n}</text>
-      {stars.map((x) => <path key={x} d={starPath(x, 104, 12)} fill="#F2B134" stroke="#1A2233" strokeWidth="2" strokeLinejoin="round" />)}
-      <rect x="22" y="122" width="156" height="34" rx="6" fill="#1A2233" />
-      <text x="100" y="145" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="800" fontSize={name.length > 12 ? 15 : 19} letterSpacing="1.5" fill="#fff">{name.toUpperCase()}</text>
+      {stars.map((x) => <path key={x} d={starPath(x, 104, 12)} fill="#F2B134" stroke="#1F2A44" strokeWidth="2" strokeLinejoin="round" />)}
+      <rect x="14" y="122" width="172" height="34" rx="17" fill="#1F2A44" />
+      <text x="100" y="145" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="800" fontSize={name.length > 12 ? 13 : 19} letterSpacing={name.length > 12 ? 0.5 : 1.5} fill="#fff">{name.toUpperCase()}</text>
     </svg>
   );
 }

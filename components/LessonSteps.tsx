@@ -5,7 +5,7 @@
 // points and persistence stay in `lib/scoring.ts` and `lib/progress.tsx`.
 
 import { useState, type ReactNode } from "react";
-import { Check, Star } from "./icons";
+import { Check } from "./icons";
 import type { DeliverableStep, Lab, CaseStudy, Question, Reading, Section, Table } from "@/lib/lessons";
 
 interface StepProps<T> {
@@ -78,7 +78,7 @@ function QuestionBlock({ q, done, onRight, onWrong, kicker }: { q: Question; don
             <button key={o.id} type="button" className={`opt ${right ? "right" : bad ? "wrong" : ""}`} onClick={() => pick(o.id)} aria-pressed={picked === o.id}>
               <span className="letter">{String.fromCharCode(65 + i)}</span>
               <span style={{ flex: 1 }}>{o.text}</span>
-              {right && <Check size={24} color="#0E7C7B" w={3.4} />}
+              {right && <Check size={24} color="#1F7A6F" w={3.4} />}
             </button>
           );
         })}
@@ -120,7 +120,7 @@ function Checklist({ items, done, onAllTicked, label }: { items: string[]; done:
 }
 
 export const PointsEarned = ({ points }: { points: number }) => (
-  <span className="pill gold" style={{ alignSelf: "flex-start", fontWeight: 800 }}><Star fill="#fff" size={18} />+{points} points</span>
+  <span className="pill gold" style={{ alignSelf: "flex-start" }}>+{points} points</span>
 );
 
 const Head = ({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) => (
@@ -138,7 +138,7 @@ export function ReadingStep({ data, done, points, onComplete, onMiss }: StepProp
       <article className="card prose">{data.sections.map((s) => <SectionBlock key={s.heading} s={s} />)}</article>
       <section className="card">
         <span className="eyebrow">Takeaways</span>
-        <ul className="checks static">{data.takeaways.map((t) => <li key={t}><Check size={20} color="#0E7C7B" /> <span>{t}</span></li>)}</ul>
+        <ul className="checks static">{data.takeaways.map((t) => <li key={t}><Check size={20} color="#1F7A6F" /> <span>{t}</span></li>)}</ul>
       </section>
       {data.check && (
         <>
@@ -163,7 +163,7 @@ export function CaseStudyStep({ data, done, points, onComplete, onMiss }: StepPr
       </section>
       <section className="card">
         <span className="eyebrow">Lessons</span>
-        <ul className="checks static">{data.lessons.map((l) => <li key={l}><Check size={20} color="#0E7C7B" /> <span>{l}</span></li>)}</ul>
+        <ul className="checks static">{data.lessons.map((l) => <li key={l}><Check size={20} color="#1F7A6F" /> <span>{l}</span></li>)}</ul>
       </section>
       <QuestionBlock q={data.question} done={done} onRight={onComplete} onWrong={onMiss} kicker="Your call" />
       {done && <PointsEarned points={points} />}
