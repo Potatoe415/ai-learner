@@ -1,7 +1,19 @@
-// Mascots are illustrations in public/characters/ (cut from tmp-genereated-img/, the generated character sheet).
-// Loop = light bulb, Plug = beaver, Ward = owl, Cap = fox, Nimbus = cloud with a lantern (main trail mascot).
+// Mascots are illustrations in public/mascots/<id>-<mood>.webp, cut by scripts/cut_mascots.py from the
+// generated sheets in RAW_content/generated-mascotts/ (one 5 x 5 sheet per mood, as on Petit Path).
+// Loop = lantern (lesson guide), Plug = mechanic bot, Ward = owl, Cap = fox, Nimbus = cloud (main trail mascot).
 
 export type LoopMood = "happy" | "think" | "oops" | "cheer";
+
+// The sheets have 3 moods: normal, happy, sad.
+const SHEET_MOOD: Record<LoopMood, "normal" | "happy" | "sad"> = { happy: "normal", think: "normal", oops: "sad", cheer: "happy" };
+
+const CHARACTERS = {
+  Loop: { img: "lantern", alt: "Loop, the guide" },
+  Plug: { img: "mechanic-bot", alt: "Plug, the Workshop engineer" },
+  Ward: { img: "owl", alt: "Ward, the Fortress guardian" },
+  Cap: { img: "fox", alt: "Cap, the Field pilot" },
+  Nimbus: { img: "cloud", alt: "Nimbus, the cloud who lights the trail" },
+};
 
 const LOOP_LABELS: Record<LoopMood, string> = {
   happy: "Loop, the guide",
@@ -10,15 +22,16 @@ const LOOP_LABELS: Record<LoopMood, string> = {
   cheer: "Loop is celebrating",
 };
 
-function Character({ id, src, alt, size, mood }: { id: string; src: string; alt: string; size: number; mood?: LoopMood }) {
+function Character({ who, size = 120, mood }: { who: keyof typeof CHARACTERS; size?: number; mood?: LoopMood }) {
+  const c = CHARACTERS[who];
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      data-id={id}
+      data-id={`character-${who.toLowerCase()}`}
       data-mood={mood}
       className="character"
-      src={src}
-      alt={alt}
+      src={`/mascots/${c.img}-${SHEET_MOOD[mood ?? "happy"]}.webp`}
+      alt={who === "Loop" && mood ? LOOP_LABELS[mood] : c.alt}
       width={size}
       height={size}
       style={{ display: "block", width: size, height: size, objectFit: "contain" }}
@@ -27,26 +40,14 @@ function Character({ id, src, alt, size, mood }: { id: string; src: string; alt:
 }
 
 export function Loop({ size = 120, mood = "happy" }: { size?: number; mood?: LoopMood }) {
-  return <Character id="character-loop" src="/characters/loop.png" alt={LOOP_LABELS[mood]} size={size} mood={mood} />;
-}
-
-export function Plug({ size = 120 }: { size?: number }) {
-  return <Character id="character-plug" src="/characters/plug.png" alt="Plug, the Workshop engineer" size={size} />;
-}
-
-export function Ward({ size = 120 }: { size?: number }) {
-  return <Character id="character-ward" src="/characters/ward.png" alt="Ward, the Fortress guardian" size={size} />;
-}
-
-export function Cap({ size = 120 }: { size?: number }) {
-  return <Character id="character-cap" src="/characters/cap.png" alt="Cap, the Field pilot" size={size} />;
+  return <Character who="Loop" size={size} mood={mood} />;
 }
 
 export function Nimbus({ size = 120 }: { size?: number }) {
-  return <Character id="character-nimbus" src="/characters/nimbus.png" alt="Nimbus, the cloud who lights the trail" size={size} />;
+  return <Character who="Nimbus" size={size} />;
 }
 
 /** The guide of a zone (`Zone["mascot"]` in lib/curriculum.ts). */
-export function ZoneMascot({ who, size = 120 }: { who: "Plug" | "Ward" | "Cap" | "Loop"; size?: number }) {
-  return who === "Plug" ? <Plug size={size} /> : who === "Ward" ? <Ward size={size} /> : who === "Cap" ? <Cap size={size} /> : <Loop size={size} />;
+export function ZoneMascot({ who, size = 120, mood }: { who: "Plug" | "Ward" | "Cap" | "Loop"; size?: number; mood?: LoopMood }) {
+  return <Character who={who} size={size} mood={mood} />;
 }

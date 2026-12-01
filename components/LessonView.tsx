@@ -207,7 +207,7 @@ export default function LessonView({ module, startUnit }: { module: number; star
           <>
             <div className="mascot sticky" style={{ flex: "0 1 180px" }}>
               <div className="bubble white">{bubbleOf(content, kind)}</div>
-              {zone.mascot === "Loop" ? <Loop size={LESSON_MASCOT} mood={unitDone ? "cheer" : "think"} /> : <ZoneMascot who={zone.mascot} size={LESSON_MASCOT} />}
+              <ZoneMascot who={zone.mascot} size={LESSON_MASCOT} mood={unitDone ? "cheer" : "think"} />
             </div>
             <div key={unit} style={{ flex: "1 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
               {optional && (

@@ -22,7 +22,7 @@ Trailhead model (decisions 0006, 0007): one trail, **AI integration in organisat
 | `app/page.tsx` | The trail: points, time left, % done, module cards and their units |
 | `app/module/[n]` | A module: 4 units (`?unit=N` opens a unit that is done or next) |
 | `app/profile` | Level insignia, badges / points / trails, next level, badge cabinet, executive templates |
-| `components/characters.tsx` | Loop, Plug, Ward, Cap (images in `public/characters/`) |
+| `components/characters.tsx` | Loop, Plug, Ward, Cap, Nimbus (images in `public/mascots/`, cut by `scripts/cut_mascots.py`) |
 | `components/badges.tsx` | Module badges and level insignia (SVG) |
 | `lib/curriculum.ts` | Trail, units, zones, modules 1 to 8, badges, deliverables |
 | `lib/scoring.ts` | Unit points (100 / 50 / 25 for quizzes, 200 for Lab and Deliverable) and the six levels |
