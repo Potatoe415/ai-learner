@@ -1,7 +1,7 @@
 ---
 kind: deliverable
-based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md
-based_on_hash: d519e1e257a1
+based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 406146a8d625
 kicker: Deliverable · Candidate workflow card
 title: Pick your candidate workflow and give it a first price
 fileName: candidate-workflow-card.md
@@ -17,6 +17,16 @@ Choose one real workflow from your own organisation that you will carry through 
 Author:
 Date:
 Prices read on (date):
+
+## 0. Quick eligibility check (before you price anything)
+You will carry this workflow through eight modules. If any answer is No, narrow it or pick another one now; module 5 checks it in more depth.
+
+| Check | Yes / No | If No, how you narrow it |
+|---|---|---|
+| One bottleneck, not a whole department | | |
+| No automatic decision on hiring, promotion, credit or health (high-risk uses) | | |
+| The data is reachable today (API, export or document store) | | |
+| A named owner already tracks volume, cost or errors | | |
 
 ## 1. The workflow
 - Name of the workflow (specific, e.g. "answering delivery-delay emails", not "customer service"):
@@ -49,14 +59,14 @@ Verdict (chatbot / RAG / agent) and why:
 - Sample question (typical of the workflow):
 - Input tokens:
 - Output tokens:
-- Tokenizer used:
+- How you counted (provider tokenizer, or words × 1.33):
 
 ## 5. Cost at scale
 | Model / platform | $ per 1M input | $ per 1M output | Calls per month | Monthly cost |
 |---|---|---|---|---|
 | Small model | | | | |
 | Frontier model | | | | |
-| Routed mix (from the lab) | | | | |
+| Routed mix (lab output, or assume 80% small / 20% frontier) | | | | |
 
 Scenarios tried (change one thing at a time):
 | Scenario | What changed | Monthly cost |
@@ -80,6 +90,7 @@ Costs not on the calculator (rough guess is fine for now):
 
 ## Checklist
 
+- The workflow passes the four eligibility checks, or is narrowed until it does
 - The workflow is real, specific and owned by a named team
 - Input and output tokens are measured and priced at separate rates
 - At least one scenario changes volume, length or model, and the totals are compared

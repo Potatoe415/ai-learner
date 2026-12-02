@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md
-based_on_hash: d519e1e257a1
+based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 406146a8d625
 kicker: History · From Turing to LangChain
 title: From “Can machines think?” to agents that act
 bubble: Before we build agents, a short trip back to 1950.
@@ -31,8 +31,8 @@ From that question to today’s agents, a handful of dates mark the turns. Read 
 | 2016 | DeepMind’s AlphaGo defeats Go world champion Lee Sedol | Shows what reinforcement learning and deep neural networks can master |
 | 2017 | Google researchers publish the transformer in “Attention Is All You Need” | Self-attention makes large-scale language modelling practical |
 | 2018 to today | OpenAI’s GPT models open the era of large language models | Each version adds capability, up to multimodal and real-time interaction |
-| 2022 | ChatGPT 3.5 launches | Millions of people use advanced AI in a browser, in plain language, with no specialist skills |
-| 2023 | LangChain is released as an open-source framework for LLM applications | Building chatbots and AI agents becomes easier for enterprises and enthusiasts alike |
+| 2022 | LangChain is released (October) as an open-source framework for LLM applications | Building chatbots and AI agents becomes easier for enterprises and enthusiasts alike |
+| 2022 | ChatGPT 3.5 launches (November) | Millions of people use advanced AI in a browser, in plain language, with no specialist skills |
 
 ## Three threads that meet in today’s agents
 
@@ -40,7 +40,7 @@ Look at the table again and three threads appear. Together they explain why agen
 
 - Learning from data. AlexNet (2012) and AlphaGo (2016) showed what deep neural networks and reinforcement learning can master when they learn from data. That is what makes today’s models adaptable.
 - Creating, not only recognising. Classic machine learning spots a cat in a picture. With GANs (2014) and then transformers (2017), machines started producing new text and images. The transformer is the engine you will open up in the Concept unit.
-- Access. Before ChatGPT, using an AI model often required specialist knowledge. In 2022 a browser and plain words were enough, and in 2023 frameworks such as LangChain made agent building easier for ordinary teams.
+- Access. Before ChatGPT, using an AI model often required specialist knowledge. In 2022 a browser and plain words were enough, and frameworks such as LangChain (launched the same year) soon made agent building easier for ordinary teams.
 
 :::callout Why it matters for your project
 Turing himself said we need some experience with the machine before we really know its capabilities. That is the spirit of this trail: try agents on one real workflow, measure, then scale.
@@ -67,7 +67,7 @@ Agentic AI builds on those foundations and adds autonomy: systems that do not ju
 - 1950: Turing asks whether machines can think. 1956: McCarthy names the field “artificial intelligence”.
 - ELIZA (1966) was the first chatbot. Chatbots then moved from rules to machine learning, to generative models, to reasoning models.
 - Deep learning (AlexNet, 2012), generation (GAN, 2014) and the transformer (2017) are the technical roots of today’s LLMs.
-- ChatGPT 3.5 (2022) made AI usable by anyone; LangChain (2023) made building agents easier.
+- ChatGPT 3.5 (2022) made AI usable by anyone; LangChain (October 2022) made building agents easier.
 - Agents add one thing to that history: the autonomy to set goals, decide and act.
 :::
 

@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md
-based_on_hash: f39cc698042d
+based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 2b781abe30c1
 kicker: Concept · Privacy law, guardrails, evals, audit
 title: Compliance means you can prove it
 bubble: I keep watch at the gate. Let's see which rules are walls and which are only signs.
@@ -29,11 +29,11 @@ Mayo Clinic uses AI to watch access to electronic health records and flag odditi
 Erasure is the classic trap. Under GDPR Article 17 a person can ask you to remove their personal data. In a retrieval (RAG) agent that data has been chunked, embedded and stored in a vector index, and purging a single vector can mean rebuilding the index.
 
 - Keep raw personal data out of vector metadata: each vector points to an anonymised document ID, and the text lives in a store you control.
-- Cryptographic shredding: encrypt each customer's chunks with a key of their own. When they ask for erasure, delete the key. The embedding may stay in the index, but the text behind it can no longer be recovered.
+- Cryptographic shredding: encrypt each customer's chunks with a key of their own. When they ask for erasure, delete the key, and the text behind it can no longer be recovered. The embedding itself is not anonymous: researchers rebuilt 92% of short texts exactly from their embeddings, names included (Morris et al., EMNLP 2023). So strip names and identifiers before you embed, or keep each person's or customer's vectors in a namespace you can delete outright.
 - Name a lawful basis for every purpose (GDPR Article 6) and write it down before you build.
 - Plan access requests (Article 15): you must be able to find what the agent saw about one person. Your logs, masked, are part of that answer.
 - In the EU, place the use case in an EU AI Act risk tier (the course summary lists unacceptable, high, limited and minimal) and note its transparency duties. Its Article 12 (traceability) and Article 14 (human oversight) come back in the audit trail below.
-- Know the AI Act calendar. Since 2 August 2026 the EU AI Office and national authorities enforce the bans on prohibited practices, the duties of general-purpose model providers and the transparency rules: a chatbot says it is an AI, deepfakes are labelled, generated content carries a machine-readable mark. Rules for the high-risk uses of Annex III (hiring, credit, education) apply from 2 December 2027, and for AI inside regulated products from 2 August 2028. Fines reach €35 million or 7 % of worldwide turnover for prohibited practices, and €15 million or 3 % for most other breaches.
+- Know the AI Act calendar. The bans on prohibited practices and the duty to give staff sufficient AI literacy (Article 4) have applied since 2 February 2025, the duties of general-purpose model providers since 2 August 2025. Since 2 August 2026 the EU AI Office and national authorities can enforce them, together with the transparency rules: a chatbot says it is an AI, deepfakes are labelled, generated content carries a machine-readable mark. Rules for the high-risk uses of Annex III (hiring, credit, education) apply from 2 December 2027, and for AI inside regulated products from 2 August 2028. Fines reach €35 million or 7 % of worldwide turnover for prohibited practices, and €15 million or 3 % for most other breaches.
 - In California, the CCPA regulations on automated decisionmaking technology (ADMT), risk assessments and cybersecurity audits took effect on 1 January 2026. Consumers can ask how a business uses ADMT and opt out of it, so an agent that makes significant decisions about people needs that path designed in.
 
 :::callout You stay the controller

@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md
-based_on_hash: d519e1e257a1
+based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 406146a8d625
 kicker: Concept · From chatbot to agent, and what it costs
 title: A chatbot answers. An agent gets things done, and sends a bill.
 bubble: Hi, I'm Loop. Let's open the hood, then read the meter.
@@ -95,12 +95,12 @@ Three things make up the bill: the equipment (GPU servers, rented or owned, and 
 
 Tokens are the unit of account: chunks of three to four characters, about 0.75 of a word. You pay for input (what you send) and output (what comes back), at different rates. Output is typically three to four times dearer, so never price everything at one rate.
 
-Worked example: a 500-token prompt and a 1,000-token reply, at $0.03 per 1,000 input tokens and $0.06 per 1,000 output tokens, cost about $0.075. Run it 10,000 times a day and you are at $750 a day, $22,500 a month, possibly for a task a far cheaper model could do.
+Worked example, at early frontier prices ($0.03 per 1,000 input tokens, $0.06 per 1,000 output tokens): a 500-token prompt and a 1,000-token reply cost about $0.075. Run it 10,000 times a day and you are at $750 a day, $22,500 a month, possibly for a task a far cheaper model could do.
 
-The spread between models is huge. The course quotes GPT-4.5 at $150 per million output tokens against $0.60 for GPT-4o mini, a factor of 250, and some pairs differ by 500 times. In Assignment 1.1, the same 25-token question with a 379-token answer, run 10,000 times, cost anywhere from $1.15 to $229.65 depending on the model.
+The spread between models is huge. The course quotes GPT-4.5 at $150 per million output tokens against $0.60 for GPT-4o mini, a factor of 250, and some pairs differ by 500 times. Both models have since been retired or scheduled for retirement (GPT-4.5 preview in July 2025, GPT-4o mini in January 2027), but the spread between tiers is still the point. In Assignment 1.1, the same 25-token question with a 379-token answer, run 10,000 times, cost anywhere from $1.15 to $229.65 depending on the model.
 
 :::callout Prices move
-The figures above are the course’s snapshot. List prices change often: always read today’s prices on the provider’s page and write the date next to them.
+The figures above are the course’s snapshot. Models are retired within one or two years and list prices change often: always read today’s models and prices on the provider’s page and write the date next to them.
 :::
 
 ## The minivan problem and model tiering
@@ -113,7 +113,7 @@ The practical answer is a router. For every step, set the minimum accuracy and c
 
 - Five questions before you pick: What minimum accuracy do we need? How often will it run? Can caching or a cheaper model handle part of it? Does it need to be real time? Does it need long context?
 
-| Tier | Models (course examples) | Job | Typical share |
+| Tier | Models (course examples, 2024 to 2025 generation) | Job | Typical share |
 |---|---|---|---|
 | 1 · Router | Small models: GPT-4o mini, Claude 3.5 Haiku, Gemini 1.5 Flash | Intent recognition, format checks, simple requests, under 200 ms | ≈ 80% |
 | 2 · Specialist | Fine-tuned model or retrieval pipeline | Domain work: SQL, policy lookup | ≈ 15% |
@@ -147,26 +147,26 @@ Instructors warn that agent budgets often overrun by 200% to 500% because the to
 :::
 
 :::check
-Each call sends 500 input tokens and gets 1,000 output tokens back. Prices: $0.03 per 1,000 input tokens, $0.06 per 1,000 output tokens. Volume: 10,000 calls a day. What is the bill for a 30-day month?
+Your support agent runs 300,000 steps a month. Each step sends 2,500 input tokens (half of them tool definitions) and gets 300 back. On a frontier model at $5 per million input and $20 per million output tokens, that is about $5,550 a month. You route 80% of steps to a small model at one twentieth of the price and cache the tool definitions. The token bill falls below $1,500. What should you now watch most closely in the budget?
 
-- [ ] a. $13,500
-- [x] b. $22,500
-- [ ] c. $27,000
-- [ ] d. $750
+- [ ] a. The small model's output tokens, which now cost more than the frontier bill did
+- [ ] b. A price rise once volume passes 300,000 steps
+- [x] c. The costs outside the token meter: escalations, evaluation runs, monitoring, people reviewing cases, and history that grows with every turn
+- [ ] d. Nothing: a 70% cut in the token bill settles the budget
 
 ### Hint a
 
-You priced all 1,500 tokens at the input rate. Output tokens cost twice as much here.
+Run the numbers: at one twentieth of the price, 80% of the output tokens cost far less than the whole frontier bill.
 
-### Hint c
+### Hint b
 
-You priced all 1,500 tokens at the output rate. The 500 input tokens are cheaper.
+Providers rarely raise rates with volume; prices have mostly fallen. That is not why agent budgets overrun.
 
 ### Hint d
 
-That is one day. Multiply by 30.
+The token meter was only the visible part. Budgets overrun on what it does not show.
 
 ### Explanation
 
-Right: 0.5 × $0.03 + 1 × $0.06 = $0.075 per call, × 10,000 = $750 a day, × 30 = $22,500 a month. Using a single rate for everything is the first mistake instructors see in Assignment 1.1.
+Right. Once routing and caching shrink the token bill, the hidden costs dominate: steps escalated back to the frontier model, nightly eval suites, tracing and vector stores, human reviewers and engineering upkeep, and conversation history that grows roughly with the square of its length.
 :::

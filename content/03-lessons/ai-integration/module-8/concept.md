@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_8_Complete.md, content/01-extracted/02_Modules/Module_8_Complements.md
-based_on_hash: 6fa4edd8c432
+based_on: content/01-extracted/02_Modules/Module_8_Complete.md, content/01-extracted/02_Modules/Module_8_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 66841608ec48
 kicker: Concept · Ethics, workforce and the adoption plan
 title: We can build it. Should we, and on what terms?
 bubble: Last stretch. You know how to build it, now let's make sure it's fair.
@@ -104,19 +104,22 @@ The technology can now plan, call tools and act. Yet Dr. Abel Sanchez estimates 
 
 Your adoption plan bridges that gap by speaking their language: a risk register, lower operating costs, compliance commitments, measurable results. It has eight sections, and instructors flagged a classic trap for each.
 
+A CFO counts only money that leaves the books: a hire you no longer make, a contractor or outsourcing fee you cut, errors you stop writing off, revenue you can trace. Hours freed are real, but they are capacity, not cash, until a budget line shrinks or the time is put to work that pays. Show the two apart, compute payback on hard savings alone, and add a downside case (adoption half the target, override rate stuck high) and a stop rule: the metric and date at which you halt the pilot.
+
 | Section | What it must show | Classic trap |
 |---|---|---|
 | 1 · Context | Sector, organisation, one department, one concrete bottleneck | A use case as wide as “transforming healthcare with AI” |
 | 2 · Technology | Model tiers, hosting (cloud or local), integration (MCP, APIs), and why | A list of tools with no trade-offs explained |
-| 3 · Cost | Capex, opex, staffing and training, total cost of ownership | Raw token costs only |
+| 3 · Cost and business case | Capex, opex, staffing and training, hard savings kept apart from freed time, a downside case and a stop rule | Raw token costs only, or minutes saved counted as cash |
 | 4 · Security | The six NIST CSF 2.0 functions, prompt injection, tool privilege limits | “We will encrypt the data” |
 | 5 · Change and training | Co-design workshops, retraining incentives, psychological safety | A user manual nobody reads |
 | 6 · Scaling | Crawl, Walk, Run with numeric milestones, autonomy levels and gates | Full autonomy on day one |
 | 7 · Governance and ethics | Named laws (GDPR, EU AI Act, HIPAA, CCPA) and the person accountable for failures | No specific regulation named |
-| 8 · KPIs | Effectiveness, efficiency, learning and adaptation, human adoption | Revenue ROI alone |
+| 8 · KPIs | The four dimensions of module 6: technical, operational, financial, adoption and trust | Revenue ROI alone |
+
 
 :::callout Big picture
-The hyperscalers (Microsoft, Alphabet, Amazon, Meta) are investing upwards of $100 to $150 billion a year in GPU clusters and custom chips, and electricity has become the main constraint: multi-gigawatt power deals, even decommissioned nuclear reactors such as Three Mile Island being brought back. Expect cloud token prices to keep falling, and local or sovereign hosting to stay hard to get.
+The hyperscalers (Microsoft, Alphabet, Amazon, Meta) planned close to $700 billion of combined capital spending for 2026, more than 60% above 2025, mostly on data centres, GPU clusters and custom chips (CNBC, February 2026), and electricity has become the main constraint: multi-gigawatt power deals, even decommissioned nuclear reactors such as Three Mile Island being brought back. Expect cloud token prices to keep falling, and local or sovereign hosting to stay hard to get.
 :::
 
 :::takeaways

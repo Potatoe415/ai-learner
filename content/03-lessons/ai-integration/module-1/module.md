@@ -10,7 +10,7 @@ sub: The history of AI, the agent loop, models and what they cost
 units: History, Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Token accountant
-badge.how: Route prompts between a small model and a frontier model (Lab 1).
+badge.how: Price a candidate workflow and route its steps between a small and a frontier model.
 overview.goal: Learn what an AI agent is, and what one finished task really costs.
 overview.ask: Which workflow would pay back first, and at what cost per task?
 overview.outcome: A candidate workflow with a first price

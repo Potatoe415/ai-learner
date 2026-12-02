@@ -1,7 +1,7 @@
 ---
 kind: deliverable
-based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md
-based_on_hash: f39cc698042d
+based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 2b781abe30c1
 kicker: Deliverable · Governance plan
 title: The governance plan for your candidate workflow
 fileName: governance-plan.md
@@ -30,7 +30,7 @@ Reviewed by (legal / DPO / compliance):
 - GDPR: applies? Lawful basis per purpose (Art. 6):
 - CCPA: applies? How opt-out of sale and deletion are honoured; ADMT access and opt-out (rules in force since 1 January 2026) if the agent makes significant decisions:
 - HIPAA: covered entity or business associate? BAAs signed with:
-- EU AI Act risk tier (if in the EU), transparency duties (enforced since 2 August 2026) and, for an Annex III use, readiness for 2 December 2027:
+- EU AI Act risk tier (if in the EU), AI literacy of the staff who run it (since 2 February 2025), transparency duties (enforced since 2 August 2026) and, for an Annex III use, readiness for 2 December 2027:
 - Sector rules or internal policies:
 - Controller and processors; DPA and zero-data-retention terms checked with the model provider:
 

@@ -1,13 +1,13 @@
 ---
 kind: deliverable
-based_on: content/01-extracted/02_Modules/Module_5_Complete.md, content/01-extracted/02_Modules/Module_5_Complements.md
-based_on_hash: d88af238421e
+based_on: content/01-extracted/02_Modules/Module_5_Complete.md, content/01-extracted/02_Modules/Module_5_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 485c032d17a6
 kicker: Deliverable · Design plan and MVA scope
 title: One page to get your first agent approved
 fileName: mva-design-plan.md
 bubble: One page, one bottleneck, one number. Ship it.
 ---
-A one-page plan for the Minimum Viable Agent you scoped in the lab, built on the structure of MIT assignment 5.1 (context, current workflow, AI integration). It reuses your candidate workflow and costs (module 1), platform choice (module 2), integrations (module 3) and security memo (module 4). In the module 8 personal project it feeds the context and functional domain, change management and scaling architecture sections.
+A one-page plan for your Minimum Viable Agent (scored in the lab, or with the table in section 5 if you skip it), built on the structure of MIT assignment 5.1 (context, current workflow, AI integration). It reuses your candidate workflow and costs (module 1), platform choice (module 2), integrations (module 3) and security memo (module 4). In the module 8 personal project it feeds the context and functional domain, change management and scaling architecture sections.
 
 ## Template
 
@@ -42,7 +42,14 @@ Date:
   - Quality:
 
 ## 5. The Minimum Viable Agent
-- The one task it takes on (score from the lab, and the runner-up):
+- Candidate tasks (skip this table if you ran the lab scorer):
+
+| Task | Hours per month today | Effort 1 to 5 | Risk 1 to 5 | KPI tracked? | Data clean? | High-risk use? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+  Pick the task with the most hours for the lowest effort × risk, among those with no high-risk use.
+- The one task it takes on, and the runner-up:
 
 | In scope | Out of scope |
 |---|---|

@@ -10,7 +10,7 @@ sub: Prompt injection, deepfakes, NIST CSF 2.0
 units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Injection hunter
-badge.how: Find the attacks hidden in a booby-trapped input.
+badge.how: Map your agent's attacks and failures onto NIST CSF 2.0.
 overview.goal: See how agents get attacked or simply go wrong, and which defences to fund.
 overview.ask: What could an attacker make the agent do?
 overview.outcome: A security memo for leadership

@@ -1,12 +1,12 @@
 ---
 kind: case-study
-based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md
-based_on_hash: c3fe233eedc0
+based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 25fc2e730c58
 kicker: Case study · DoNotPay, 2024
 title: An “AI Lawyer” with no file behind the claim
 bubble: A bold claim and an empty file. Let's read the record.
 ---
-DoNotPay promoted its tool as an “AI Lawyer”. Consumers were led to believe it could fully replace a human attorney. In 2024 the US Federal Trade Commission took enforcement action against the company, announced on 25 September 2024 in its crackdown on deceptive AI claims and schemes. The weak point the MIT course highlights is documentation: the company could not show records proving that its capabilities met legal standards. The course sets it against a success case, FAIRLY AI, whose documentation made audits easier and became a selling point.
+DoNotPay promoted its tool as an “AI Lawyer”. Consumers were led to believe it could fully replace a human attorney. In 2024 the US Federal Trade Commission took enforcement action against the company, announced on 25 September 2024 in its crackdown on deceptive AI claims and schemes. The weak point the MIT course highlights is documentation: the company could not show records proving that its capabilities met legal standards. According to the FTC, it had never tested whether its chatbot performed at the level of a human lawyer, and it employed no attorneys. It agreed to pay $193,000 and to stop claiming it could replace a professional without evidence. The course sets it against a success case, FAIRLY AI, whose documentation made audits easier and became a selling point.
 
 ## Numbers
 
@@ -29,7 +29,7 @@ The company lacks sufficient documentation to prove that the tool complies with 
 
 ### 25 Sept 2024
 
-The FTC announces its crackdown on deceptive AI claims, DoNotPay among the cases. The result is a regulatory penalty and reputational damage.
+The FTC announces its crackdown on deceptive AI claims, DoNotPay among the cases. The result is a $193,000 payment, a ban on unsupported claims and reputational damage.
 
 ### Contrast, 2025
 

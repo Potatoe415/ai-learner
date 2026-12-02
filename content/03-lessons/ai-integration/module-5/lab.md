@@ -1,7 +1,7 @@
 ---
 kind: lab
-based_on: content/01-extracted/02_Modules/Module_5_Complete.md, content/01-extracted/02_Modules/Module_5_Complements.md
-based_on_hash: d88af238421e
+based_on: content/01-extracted/02_Modules/Module_5_Complete.md, content/01-extracted/02_Modules/Module_5_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 485c032d17a6
 kicker: Lab · Scope your Minimum Viable Agent
 title: Find the one bottleneck worth automating first
 duration: 45 minutes
@@ -75,7 +75,8 @@ eligible = [t for t in TASKS if not t.high_risk_use and t.risk <= 3]
 best = max(eligible, key=score)
 saved = hours_per_month(best)
 print(f"\nMVA candidate: {best.name}")
-print(f"Ceiling: about {saved:.0f} hours, or {saved * HOURLY_COST:,.0f} in labour, a month if fully automated.")
+print(f"Ceiling: about {saved:.0f} hours, or {saved * HOURLY_COST:,.0f} of staff time, a month if fully automated.")
+print("That is freed capacity, not cash: it saves money only if a budget line shrinks or the time goes to paid work.")
 print("Start with a person approving every output, and track the override rate.")
 ```
 

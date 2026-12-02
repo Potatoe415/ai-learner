@@ -1,12 +1,12 @@
 ---
 kind: case-study
-based_on: content/01-extracted/02_Modules/Module_6_Complete.md, content/01-extracted/02_Modules/Module_6_Complements.md
-based_on_hash: bbde058d2b67
-kicker: Case study · IBM Watson Health, 2021
+based_on: content/01-extracted/02_Modules/Module_6_Complete.md, content/01-extracted/02_Modules/Module_6_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 22ad298caef3
+kicker: Case study · IBM Watson Health, 2017 to 2022
 title: A revolution in cancer care that never got past the pilot
 bubble: A famous name, a bold promise, no deployment. Let's see what was missing.
 ---
-IBM teamed up with hospitals to have Watson recommend cancer treatments: the most sensitive decision a clinic makes, handed to a system pitched as revolutionary. In many cases the recommendations were unsafe or incorrect. The project lost its credibility and was shut down in 2021. Set beside a healthcare agent from the same module that did reach production, the contrast is instructive.
+IBM teamed up with hospitals to have Watson recommend cancer treatments: the most sensitive decision a clinic makes, handed to a system pitched as revolutionary. In many cases the recommendations were unsafe or incorrect. The project lost its credibility, and in 2022 IBM sold the Watson Health data and analytics assets to the investment firm Francisco Partners. Set beside a healthcare agent from the same module that did reach production, the contrast is instructive.
 
 ## Numbers
 
@@ -14,7 +14,7 @@ IBM teamed up with hospitals to have Watson recommend cancer treatments: the mos
 |---|---|
 | 2017 | STAT reports that Watson, pitched as a revolution in cancer care, is nowhere close |
 | Many cases | of unsafe or incorrect treatment recommendations |
-| 2021 | the project, its credibility gone, is shut down |
+| 2022 | IBM sells the Watson Health assets to Francisco Partners |
 | 100+ FTE | the counter-example: workload absorbed by Cencora's voice agent Eva, four times faster, with human review |
 
 ## Timeline
@@ -31,9 +31,9 @@ In many cases Watson's recommendations are unsafe or incorrect. Advice that is s
 
 STAT (Ross and Swetlitz) publishes its investigation: the revolution in cancer care is nowhere close.
 
-### 2021
+### January 2022
 
-Having lost credibility, the project is shut down.
+Its credibility gone, IBM agrees to sell the Watson Health data and analytics assets to Francisco Partners, which makes them a standalone company.
 
 ### The contrast
 
@@ -75,5 +75,6 @@ Yes. Decompose, start where errors are cheap and reversible, and keep the high-s
 ## Sources
 
 - Ross, C., & Swetlitz, I. (2017, September 5). IBM pitched its Watson supercomputer as a revolution in cancer care. It's nowhere close. STAT.
+- IBM. (2022, January 21). Francisco Partners to acquire IBM's healthcare data and analytics assets [Press release].
 - MIT Applied Agentic AI, Module 6, section 2: Last-mile integration, why pilots succeed but deployments stall (IBM Watson Health example).
 - MIT Applied Agentic AI, Module 6, section 1: Voice agents (Cencora and Infinitus example).

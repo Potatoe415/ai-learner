@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_6_Complete.md, content/01-extracted/02_Modules/Module_6_Complements.md
-based_on_hash: bbde058d2b67
+based_on: content/01-extracted/02_Modules/Module_6_Complete.md, content/01-extracted/02_Modules/Module_6_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 22ad298caef3
 kicker: Concept · The last mile
 title: A pilot that works is not a deployment
 bubble: Any pilot can fly in a sandbox. Let's get yours out of purgatory.
@@ -93,7 +93,7 @@ The aim is not zero resistance. Some scepticism is right and points at real fail
 
 No single number describes an agent. Measure it on four dimensions, weighted for the use case: a legal summariser puts accuracy and compliance first, a retail chatbot puts experience first. Pick KPIs for what the agent does and what its business unit needs, not for what the vendor dashboard happens to show. Raw internals such as token counts only belong if they map to an outcome someone cares about.
 
-- Other cuts of the same idea appear in the course: effectiveness, efficiency, user experience, learning and governance; or effectiveness, efficiency, learning and adaptation, human factors. Whatever the labels, never report money or time saved alone.
+- The course also cuts the same idea in other ways (effectiveness, efficiency, learning, human factors). This course uses the four dimensions below from here to the adoption plan. Whatever the labels, never report money or time saved alone.
 - Maple Heights could have tracked three numbers from day one: escalation rate, appointment accuracy (valid bookings versus failed or duplicated) and abandonment (callers who hung up unresolved).
 
 | Dimension | Question | Example KPIs |

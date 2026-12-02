@@ -1,7 +1,7 @@
 ---
 kind: deliverable
-based_on: content/01-extracted/02_Modules/Module_6_Complete.md, content/01-extracted/02_Modules/Module_6_Complements.md
-based_on_hash: bbde058d2b67
+based_on: content/01-extracted/02_Modules/Module_6_Complete.md, content/01-extracted/02_Modules/Module_6_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 22ad298caef3
 kicker: Deliverable · 4D KPI scorecard
 title: The KPI scorecard you put in front of leadership
 fileName: kpi-scorecard.md
@@ -65,6 +65,8 @@ Checks: every speed KPI is paired with a quality KPI; no raw internal metric (su
 
 - Steps that could become plain code once stable:
 - Circuit breaker: which KPI, which corridor, who is paged:
+- Stop rule: the gate missed for how long, or the spend reached, before we end the pilot (e.g. Crawl override rate still above 20 % after 60 days):
+- Who owns upgrades after launch (model retirements, prompt and eval updates):
 
 ## 7. People
 | Group | Main concern | Response (ADKAR block it serves) | Adoption metric |
@@ -86,4 +88,5 @@ Checks: every speed KPI is paired with a quality KPI; no raw internal metric (su
 - Three to five headline KPIs cover all four dimensions, not only financial ones
 - Every KPI has a baseline, a target, a data source, an owner and an action threshold
 - Crawl to Walk and Walk to Run criteria are numbers with dates
+- A stop rule says when the pilot ends if the gates are not met
 - The scorecard explains how the KPIs show whether the business goal is met

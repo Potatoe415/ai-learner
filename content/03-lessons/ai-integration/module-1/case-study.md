@@ -1,8 +1,8 @@
 ---
 kind: case-study
-based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md
-based_on_hash: d519e1e257a1
-kicker: Case study · Klarna, 2024
+based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 406146a8d625
+kicker: Case study · Klarna, 2024 to 2025
 title: 700 agents’ worth of work in a month, and the humans who stayed
 bubble: A real rollout, real numbers. Let's read them closely.
 ---
@@ -39,12 +39,17 @@ Support divides in two: the assistant takes high-frequency transactional questio
 
 The deployment is expected to add about $40 million a year to operating profit. That is a forecast, not a measured saving.
 
+### May 2025 · The correction
+
+A year on, CEO Sebastian Siemiatkowski told Bloomberg that leaning on AI alone had lowered service quality, and that Klarna would hire more human agents on flexible contracts so customers can always reach a person.
+
 ## Lessons
 
 - The gains came from frequent, well-defined transactions. That is where to look first in your own workflow.
 - Speed is not quality. Falling repeat inquiries is the signal that requests are really resolved.
 - The workforce was not removed: the design kept humans on disputes and fraud. Plan the hand-off on day one.
 - Read headline money carefully. A projected profit figure is a hypothesis to test, the same way your own first cost estimate is.
+- The headline is not the steady state. Klarna’s 2025 correction shows what over-automating customer contact costs: track satisfaction and repeat contacts next to cost from day one.
 - Compare like with like: the 11-minute human baseline is what makes the 2-minute figure meaningful. Your estimate needs a baseline too.
 
 :::check
@@ -76,4 +81,5 @@ Yes. If customers stop coming back with the same issue, the first answer worked.
 
 - Marr, B. (2024, January 26). How generative AI is revolutionizing customer service. Forbes.
 - Tordjman, K. L., MacDonald, D., Gerrard, P., et al. (2025, January 13). How AI agents are opening the golden era of customer experience. BCG.
+- CNBC. (2025, May 14). Klarna CEO says AI helped company shrink workforce by 40%. CNBC (on the Bloomberg interview of 8 May 2025).
 - MIT Applied Agentic AI, Module 1: live sessions and office hours (Klarna 2024 production benchmarks).

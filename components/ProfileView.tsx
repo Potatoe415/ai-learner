@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Loop } from "./characters";
 import { Arrow, Check, DocIcon, Lock } from "./icons";
 import { ModuleBadge, RankInsignia } from "./badges";
-import { DELIVERABLES, MODULES } from "@/lib/curriculum";
+import { DELIVERABLES, MODULES, unitsOf } from "@/lib/curriculum";
 import { RANKS } from "@/lib/scoring";
 import { useProgress } from "@/lib/progress";
 
@@ -116,7 +116,7 @@ export default function ProfileView() {
       <section style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <h2 className="display" style={{ fontSize: 26, letterSpacing: "-0.015em" }}>Your executive file</h2>
-          <p style={{ fontSize: 17, lineHeight: 1.5, color: "var(--body)", maxWidth: 720, textWrap: "pretty" }}>Badges are fun, but deliverables are useful: three templates you fill in for your own company.</p>
+          <p style={{ fontSize: 17, lineHeight: 1.5, color: "var(--body)", maxWidth: 720, textWrap: "pretty" }}>Badges are fun, but deliverables are useful: eight templates you fill in for your own company, one per module.</p>
         </div>
         <div className="grid-badges" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
           {DELIVERABLES.map((d) => {
@@ -128,7 +128,7 @@ export default function ProfileView() {
                   <span className="display" style={{ fontSize: 21, lineHeight: 1.15, letterSpacing: 0 }}>{d.title}</span>
                 </div>
                 <span style={{ fontSize: 15, lineHeight: 1.45, color: "var(--body)" }}>{d.desc}</span>
-                <Link href={`/module/${d.module}?unit=3`} className="status" style={{ color: "#1F7A6F", marginTop: 0 }}>{open ? <Check size={16} color="#1F7A6F" w={3.2} /> : <Arrow size={16} color="#1F7A6F" />}Open the template (module {d.module})</Link>
+                <Link href={`/module/${d.module}?unit=${unitsOf(d.module).indexOf("Deliverable")}`} className="status" style={{ color: "#1F7A6F", marginTop: 0 }}>{open ? <Check size={16} color="#1F7A6F" w={3.2} /> : <Arrow size={16} color="#1F7A6F" />}Open the template (module {d.module})</Link>
               </article>
             );
           })}

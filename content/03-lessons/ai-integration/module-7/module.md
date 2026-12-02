@@ -10,7 +10,7 @@ sub: Privacy law, hard guardrails, RAGAS, audit
 units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Hard guardrail
-badge.how: Lock an agent's output and score it on a golden dataset (Labs 3 and 4).
+badge.how: Turn every "never" into a hard guardrail and set the scores a release must pass.
 overview.goal: Meet the law and set rules nobody can talk the agent out of.
 overview.ask: Which laws apply, and is every “never” blocked in code?
 overview.outcome: A governance plan

@@ -1,7 +1,7 @@
 ---
 kind: lab
-based_on: content/01-extracted/02_Modules/Module_8_Complete.md, content/01-extracted/02_Modules/Module_8_Complements.md
-based_on_hash: 6fa4edd8c432
+based_on: content/01-extracted/02_Modules/Module_8_Complete.md, content/01-extracted/02_Modules/Module_8_Complements.md, content/02-library/ai-integration/_unsorted/content-review-gemini-2026-triage.md
+based_on_hash: 66841608ec48
 kicker: Lab · Mailroom map
 title: Map what your agent changes in the mailroom
 duration: 40 minutes
@@ -59,7 +59,7 @@ CONTROLS = {
     "Guardrails (refuse hazardous cargo)": ("", ""),
     "Accountability (the supervisor answers)": ("Named in the governance plan", ACCOUNTABLE),
     "Fairness (no group disadvantaged)": (
-        "Disparate impact test on a synthetic supplier set before each release", "Procurement analyst"),
+        "Compare payment delays and rejection rates between small and large suppliers before each release", "Procurement analyst"),
     "Transparency (people know it is an AI)": (
         "Supplier emails say they come from an automated assistant", "Finance operations lead"),
     "Proportional intervention (odd parcels to a person)": (
