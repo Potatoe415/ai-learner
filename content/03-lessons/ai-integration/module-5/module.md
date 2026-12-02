@@ -10,6 +10,9 @@ units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: MVA scoped
 badge.how: Scope a minimum viable agent around one precise bottleneck.
+overview.goal: Find where agents help in each business function, and start small.
+overview.ask: Which team starts, and how ready are we?
+overview.outcome: A one-page plan to get a first agent approved
 ---
 ## Topics
 

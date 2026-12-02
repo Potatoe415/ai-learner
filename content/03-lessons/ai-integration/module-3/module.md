@@ -10,6 +10,9 @@ units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Plugged in
 badge.how: Build your own MCP server (Lab 2).
+overview.goal: Connect the agent to your tools and older systems, with a stop button.
+overview.ask: Can our systems keep up, and who can stop the agent?
+overview.outcome: An integration plan
 ---
 ## Topics
 

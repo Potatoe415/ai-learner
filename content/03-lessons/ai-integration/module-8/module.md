@@ -10,6 +10,9 @@ units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Agentic architect
 badge.how: Complete your adoption plan (Personal project).
+overview.goal: Plan for people, fairness and accountability, then bring it all into one plan.
+overview.ask: What changes for the people whose work the agent takes on?
+overview.outcome: Your complete adoption plan
 ---
 ## Topics
 

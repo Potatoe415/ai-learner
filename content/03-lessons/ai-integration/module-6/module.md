@@ -10,6 +10,9 @@ units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Out of purgatory
 badge.how: Plan a pilot's move through Crawl, Walk, Run.
+overview.goal: Take a pilot into daily use and prove it works with numbers.
+overview.ask: Which numbers prove it works: technical, operational, financial, adoption?
+overview.outcome: A KPI scorecard and a phased rollout
 ---
 ## Topics
 

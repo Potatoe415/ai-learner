@@ -74,11 +74,11 @@ Interactive quiz that closes the Concept unit. Front matter: `kicker`, `next`, `
 
 ## kind: module (`module.md`)
 
-Front matter: `n`, `zone` (a zone key), `title`, `sub`, `units` (comma-separated, from History, Concept, Case study, Lab, Deliverable, in display order), `optional` (comma-separated subset of `units`, may be omitted: units that need code or coding knowledge; not needed for the badge, their points are a bonus, decision 0009), `badge.name`, `badge.how`. Body: `## Topics` (list).
+Front matter: `n`, `zone` (a zone key), `title`, `sub`, `units` (comma-separated, from History, Concept, Case study, Lab, Deliverable, in display order), `optional` (comma-separated subset of `units`, may be omitted: units that need code or coding knowledge; not needed for the badge, their points are a bonus, decision 0009), `badge.name`, `badge.how`, and for the one-view overview at the top of `/trail`, in plain words for non-technical readers: `overview.goal` (what the module is for, one sentence), `overview.ask` (the question leadership should be able to answer), `overview.outcome` (the document the learner leaves with). Body: `## Topics` (list).
 
 ## kind: zone (`zones/<key>.md`)
 
-Front matter only: `key` (= file name), `name`, `range`, `sub`, `desc`, `boss`, `color`, `tint`, `line`, `mascot` (Plug, Ward, Cap or Loop), and for the trail overview: `goal` (one plain-language sentence), `think.1`, `think.2`, `think.3` (questions for leadership), `outcome` (what the learner holds at the end).
+Front matter only: `key` (= file name), `name`, `range`, `sub`, `desc`, `boss`, `color`, `tint`, `line`, `mascot` (Plug, Ward, Cap or Loop).
 
 ## kind: trail (`trail.md`)
 

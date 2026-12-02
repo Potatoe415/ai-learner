@@ -10,6 +10,9 @@ units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Harness on
 badge.how: Wrap a vibe-coded prototype in deterministic checks.
+overview.goal: Choose where the agent runs and how it is built: open or closed, one agent or several.
+overview.ask: Build, buy or rent, and what would lock us in?
+overview.outcome: A platform and architecture choice
 ---
 ## Topics
 

@@ -10,6 +10,9 @@ units: Concept, Case study, Lab, Deliverable
 optional: Lab
 badge.name: Injection hunter
 badge.how: Find the attacks hidden in a booby-trapped input.
+overview.goal: See how agents get attacked or simply go wrong, and which defences to fund.
+overview.ask: What could an attacker make the agent do?
+overview.outcome: A security memo for leadership
 ---
 ## Topics
 

@@ -259,7 +259,7 @@ export function readConceptQuiz(doc) {
 export const UNIT_KINDS = ["History", "Concept", "Case study", "Lab", "Deliverable"];
 
 export function readModule(doc) {
-  checkKeys(doc, "module", ["n", "zone", "title", "sub", "units", "optional", "badge.name", "badge.how"]);
+  checkKeys(doc, "module", ["n", "zone", "title", "sub", "units", "optional", "badge.name", "badge.how", "overview.goal", "overview.ask", "overview.outcome"]);
   const units = fmGet(doc, "units").split(",").map((u) => u.trim());
   for (const u of units) if (!UNIT_KINDS.includes(u)) fail(doc, doc.fm.units, `unknown unit "${u}" (allowed: ${UNIT_KINDS.join(", ")})`);
   if (new Set(units).size !== units.length) fail(doc, doc.fm.units, "a unit kind appears twice");
@@ -279,19 +279,20 @@ export function readModule(doc) {
     optional,
     topics: onlyList(doc, s.Topics.blocks, "## Topics", s.Topics.heading.line),
     badge: { name: fmGet(doc, "badge.name"), how: fmGet(doc, "badge.how") },
+    overview: { goal: fmGet(doc, "overview.goal"), ask: fmGet(doc, "overview.ask"), outcome: fmGet(doc, "overview.outcome") },
   };
 }
 
 const MASCOTS = ["Plug", "Ward", "Cap", "Loop"];
 
 export function readZone(doc) {
-  checkKeys(doc, "zone", ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "mascot", "goal", "think.1", "think.2", "think.3", "outcome"]);
+  checkKeys(doc, "zone", ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "mascot"]);
   if (doc.blocks.length) fail(doc, doc.blocks[0], "zone files hold only front matter");
   const mascot = fmGet(doc, "mascot");
   if (!MASCOTS.includes(mascot)) fail(doc, doc.fm.mascot, `mascot must be one of ${MASCOTS.join(", ")}`);
   const zone = {};
-  for (const k of ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "goal", "outcome"]) zone[k] = fmGet(doc, k);
-  return { ...zone, mascot, think: [1, 2, 3].map((i) => fmGet(doc, `think.${i}`)) };
+  for (const k of ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line"]) zone[k] = fmGet(doc, k);
+  return { ...zone, mascot };
 }
 
 export function readTrail(doc) {

@@ -18,12 +18,6 @@ export interface Zone {
   tint: string;
   line: string;
   mascot: "Plug" | "Ward" | "Cap" | "Loop";
-  /** Plain-language goal, for the one-view overview read by non-technical leaders. */
-  goal: string;
-  /** Three questions leadership should be able to answer after the zone. */
-  think: string[];
-  /** What the learner holds at the end of the zone. */
-  outcome: string;
 }
 
 export interface CourseModule {
@@ -40,6 +34,9 @@ export interface CourseModule {
   /** Units not needed for the badge (they need code); their points are a bonus (decision 0009). */
   optional: readonly UnitKind[];
   badge: { name: string; how: string };
+  /** One-view overview on /trail, for non-technical readers: what the module is for, the question
+   * leadership should be able to answer, and the document the learner leaves with. */
+  overview: { goal: string; ask: string; outcome: string };
 }
 
 /** Unit kinds, in the order they appear in a module. */
