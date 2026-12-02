@@ -277,3 +277,14 @@ One candidate workflow, chosen in 1.D, is carried through every deliverable; 8.D
 | Complements | One learner's capstone example | not covered: specific to one learner; its consistency rule kept in 8.D |
 | Complements | Key synthesis checklist | 8.D checklist |
 
+
+## Curriculum audit (December 2026)
+
+Source: `RAW_content/Enterprise Agentic AI Curriculum Audit.docx` (deep-research audit run on the outline only). Triage and checked facts in `content/02-library/ai-integration/` (`_unsorted/curriculum-audit-2026-triage.md` lists what was rejected and why).
+
+| Library note | Covered by |
+|---|---|
+| module-3/agent-protocols.md (MCP 2026-07-28, A2A 1.0) | 3.C (MCP section, A2A section, takeaways) |
+| module-4/agentic-security-standards.md (OWASP agentic Top 10, NIST IR 8596, NIST agent initiative) | 4.C (OWASP and NIST section, audit trail scope), 4.D (two risk rows, checklist) |
+| module-7/regulation-2026.md (EU AI Act calendar and fines, CCPA ADMT rules) | 7.C (privacy law in architecture, audit trail intro), 7.D §2, 5.C (HR fine tier) |
+| Open questions in the notes (HIPAA final rule, CCPA phased deadlines, AST10, IR 8607, Stanford and McKinsey 2026 figures) | not covered: not verified |

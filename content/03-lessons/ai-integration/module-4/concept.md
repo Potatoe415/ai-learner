@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_4_Complete.md, content/01-extracted/02_Modules/Module_4_Complements.md
-based_on_hash: 7faacb162889
+based_on: content/01-extracted/02_Modules/Module_4_Complete.md, content/01-extracted/02_Modules/Module_4_Complements.md, content/02-library/ai-integration/module-4/agentic-security-standards.md
+based_on_hash: 54c7a76a1ffb
 kicker: Concept · Attacks that speak our language
 title: Your agent reads everything. So does the attacker.
 bubble: I'm Ward. Let's walk the walls and look for gaps.
@@ -69,6 +69,25 @@ The Cybersecurity Framework of the US National Institute of Standards and Techno
 A quick test for each function: could you answer its question today, for this one agent, with a name and a document? Every “not sure” becomes a line in your security memo.
 :::
 
+## Agent-specific checklists: OWASP and NIST
+
+CSF 2.0 tells you which functions to cover; it was not written for agents. Two newer references fill that gap. In December 2025 the OWASP GenAI Security Project published the Top 10 for Agentic Applications for 2026, peer-reviewed by more than 100 practitioners. Use it as a checklist next to the CSF table: each risk should map to at least one control in your memo.
+
+NIST is moving the same way. Its Cyber AI Profile (NIST IR 8596, a preliminary draft from December 2025) maps AI onto the CSF 2.0 functions in three focus areas: secure the AI system itself, use AI for defence, and thwart attacks that use AI. In February 2026 its AI Agent Standards Initiative made agent security and agent identity research priorities: an agent needs its own identity and narrowly scoped permissions, not a borrowed human login.
+
+| ID | OWASP agentic risk | Where this course covers it |
+|---|---|---|
+| ASI01 | Agent Goal Hijack | Prompt injection, above |
+| ASI02 | Tool Misuse | Narrow typed tools, module 3 limits |
+| ASI03 | Identity & Privilege Abuse | One identity per agent, least privilege |
+| ASI04 | Agentic Supply Chain Vulnerabilities | Third-party MCP servers, plugins and skills as AI vendors in the risk register (Identify) |
+| ASI05 | Unexpected Code Execution | Sandboxes and containers |
+| ASI06 | Memory & Context Poisoning | Poisoned vector store, Recover |
+| ASI07 | Insecure Inter-Agent Communication | A2A and signed Agent Cards (module 3) |
+| ASI08 | Cascading Failures | Errors that snowball across steps, below |
+| ASI09 | Human-Agent Trust Exploitation | Deepfakes, impersonation, overreliance |
+| ASI10 | Rogue Agents | Stop switch, rate freeze, audit trail |
+
 ## When the agent is wrong on its own
 
 Not every incident has an attacker. An agent perceives its world through inputs (text, files, sensors, tool results) and acts on what it perceives. That perception has limits: empathy it only imitates, trouble with ambiguous or shifting context, bias inherited from data, hallucinations, a short memory capped by the context window, and reasoning that can sound fluent while being illogical. Retrieval (RAG) eases the memory limit: documents are stored as embedding vectors and the closest matches are pulled into the context for each question.
@@ -92,6 +111,8 @@ Hallucinations happen because a model predicts likely text and cannot check its 
 
 After an incident the first question is “what exactly did the agent do, and on whose authority?”. A log that an admin, or the agent, can edit cannot answer it. The course presents blockchain as a trust layer for AI: a tamper-proof record of what models and agents did. The ideas matter more than the technology.
 
+Here the log is security evidence: it serves Detect, Respond and Recover, and it must survive an attacker with admin rights. Module 7 reuses the same log for a different reader, the regulator, and defines which fields compliance needs.
+
 | Mechanism | What it gives you | Simpler first step |
 |---|---|---|
 | Immutable model provenance | A fixed history of model versions, training data fingerprints, performance metrics and deployment conditions; fast rollback | Hash every model and prompt version and record it in the release log |
@@ -106,6 +127,7 @@ JPMorgan Chase is reported to register trading models by hash on a private Ether
 :::takeaways
 - For a language model, instructions and data are the same thing. Treat everything an agent reads as untrusted input.
 - Map every control to one of the six CSF 2.0 functions: Govern, Identify, Protect, Detect, Respond, Recover.
+- Check the plan against the OWASP Top 10 for Agentic Applications: every risk on it needs at least one control.
 - Limit what the agent can do, require a person for risky writes, and keep a log nobody can rewrite.
 :::
 

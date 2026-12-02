@@ -1,7 +1,7 @@
 ---
 kind: deliverable
-based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md
-based_on_hash: c3fe233eedc0
+based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md
+based_on_hash: f39cc698042d
 kicker: Deliverable · Governance plan
 title: The governance plan for your candidate workflow
 fileName: governance-plan.md
@@ -28,9 +28,9 @@ Reviewed by (legal / DPO / compliance):
 
 ## 2. Applicable regulations
 - GDPR: applies? Lawful basis per purpose (Art. 6):
-- CCPA: applies? How opt-out of sale and deletion are honoured:
+- CCPA: applies? How opt-out of sale and deletion are honoured; ADMT access and opt-out (rules in force since 1 January 2026) if the agent makes significant decisions:
 - HIPAA: covered entity or business associate? BAAs signed with:
-- EU AI Act risk tier (if in the EU) and transparency duties:
+- EU AI Act risk tier (if in the EU), transparency duties (enforced since 2 August 2026) and, for an Annex III use, readiness for 2 December 2027:
 - Sector rules or internal policies:
 - Controller and processors; DPA and zero-data-retention terms checked with the model provider:
 

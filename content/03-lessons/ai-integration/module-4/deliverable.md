@@ -1,7 +1,7 @@
 ---
 kind: deliverable
-based_on: content/01-extracted/02_Modules/Module_4_Complete.md, content/01-extracted/02_Modules/Module_4_Complements.md
-based_on_hash: 7faacb162889
+based_on: content/01-extracted/02_Modules/Module_4_Complete.md, content/01-extracted/02_Modules/Module_4_Complements.md, content/02-library/ai-integration/module-4/agentic-security-standards.md
+based_on_hash: 54c7a76a1ffb
 kicker: Deliverable · Security memo
 title: Map your agent's risks onto NIST CSF 2.0
 fileName: security-memo.md
@@ -57,6 +57,8 @@ Answer Yes / No / Not sure. Every "No" or "Not sure" feeds sections 3 and 4.
 | Deepfake or voice impersonation of an approver | | | | |
 | Tool parameter tampering (wrong, repeated or oversized writes) | | | | |
 | Training or memory data poisoning | | | | |
+| Agent identity or privilege abuse (shared or over-scoped credentials) | | | | |
+| Compromised third-party tool, MCP server or agent | | | | |
 | Hallucination or biased output acted on | | | | |
 | Sensitive data leaking (outputs, links, logs, vendors) | | | | |
 
@@ -107,6 +109,7 @@ Answer Yes / No / Not sure. Every "No" or "Not sure" feeds sections 3 and 4.
 
 - The NIST survey is filled in, and every No or Not sure leads to an action or an open question
 - At least two risks are specific to this workflow and mapped to a CSF function
+- The risk table was checked against the OWASP Top 10 for Agentic Applications
 - At least one gap in access control, monitoring, response or recovery is named with its impact
 - Stakeholders, training and one incident response procedure are written down
 - At least two recommended actions, with an owner and a date, and at least one write action gated by a money or volume threshold

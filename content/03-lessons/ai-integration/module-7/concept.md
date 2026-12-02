@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md
-based_on_hash: c3fe233eedc0
+based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md
+based_on_hash: f39cc698042d
 kicker: Concept · Privacy law, guardrails, evals, audit
 title: Compliance means you can prove it
 bubble: I keep watch at the gate. Let's see which rules are walls and which are only signs.
@@ -33,6 +33,8 @@ Erasure is the classic trap. Under GDPR Article 17 a person can ask you to remov
 - Name a lawful basis for every purpose (GDPR Article 6) and write it down before you build.
 - Plan access requests (Article 15): you must be able to find what the agent saw about one person. Your logs, masked, are part of that answer.
 - In the EU, place the use case in an EU AI Act risk tier (the course summary lists unacceptable, high, limited and minimal) and note its transparency duties. Its Article 12 (traceability) and Article 14 (human oversight) come back in the audit trail below.
+- Know the AI Act calendar. Since 2 August 2026 the EU AI Office and national authorities enforce the bans on prohibited practices, the duties of general-purpose model providers and the transparency rules: a chatbot says it is an AI, deepfakes are labelled, generated content carries a machine-readable mark. Rules for the high-risk uses of Annex III (hiring, credit, education) apply from 2 December 2027, and for AI inside regulated products from 2 August 2028. Fines reach €35 million or 7 % of worldwide turnover for prohibited practices, and €15 million or 3 % for most other breaches.
+- In California, the CCPA regulations on automated decisionmaking technology (ADMT), risk assessments and cybersecurity audits took effect on 1 January 2026. Consumers can ask how a business uses ADMT and opt out of it, so an agent that makes significant decisions about people needs that path designed in.
 
 :::callout You stay the controller
 An enterprise contract with a model provider does not move your GDPR or HIPAA liability onto them. They process data for you; you remain the controller. Check that their terms include a signed Data Processing Agreement and zero data retention, and, for health data, a BAA.
@@ -107,7 +109,7 @@ A classic test asserts one exact result. An agent's output is probabilistic, and
 
 ## The audit trail
 
-The readiness test: if a regulator asked tomorrow morning about one decision your agent made, what evidence could you hand over by 2 pm? The answer is your logs. Every transaction should leave one immutable, cryptographically chained record, written as structured JSON.
+The readiness test: if a regulator asked tomorrow morning about one decision your agent made, what evidence could you hand over by 2 pm? The answer is your logs. Every transaction should leave one immutable, cryptographically chained record, written as structured JSON. Module 4 built that log to survive an attacker; here the same record must answer a regulator, so the question is which fields it holds and how fast you can produce them.
 
 | Field | Why it is there | Ties to |
 |---|---|---|

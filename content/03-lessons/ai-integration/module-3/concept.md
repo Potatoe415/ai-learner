@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_3_Complete.md, content/01-extracted/02_Modules/Module_3_Complements.md
-based_on_hash: 81331eb54889
+based_on: content/01-extracted/02_Modules/Module_3_Complete.md, content/01-extracted/02_Modules/Module_3_Complements.md, content/02-library/ai-integration/module-3/agent-protocols.md
+based_on_hash: daa681087e3e
 kicker: Concept · Tools, MCP, legacy systems
 title: One plug, many sockets
 bubble: Grab a cable. Let's plug some agents in!
@@ -114,7 +114,8 @@ An actuator is a write tool. A valve that opens by mistake is a refund you canno
 
 Without a shared standard, every agent needs its own connector to every tool, each with its own schema and its own maintenance whenever the tool's API changes. The Model Context Protocol (MCP), created by Anthropic and adopted as an open standard, splits the job into three roles so a tool is wrapped once and any compliant agent can use it.
 
-- Messages use JSON-RPC 2.0, over standard input/output for a local server or Server-Sent Events for a remote one.
+- Messages use JSON-RPC 2.0, over standard input/output for a local server or streamable HTTP for a remote one. The 2026-07-28 version of the specification made the core stateless: no opening handshake, no session ID, each request carries what the server needs, so any copy of a server behind a load balancer can answer. Gateways and firewalls can filter calls on their method and tool name without reading the body.
+- MCP is now hosted by the Linux Foundation. Features are retired with at least twelve months' notice; the older HTTP+SSE transport is on that path.
 - Servers already exist for Salesforce, Google Workspace, Figma and WordPress, so one conversation can reach the CRM, the calendar, the design file and the website.
 - Schema bloat: each server advertises all its tools. Ten servers with a hundred tools can burn 10,000+ tokens before the user types a word.
 - Identity: the agent should act with the user's delegated OAuth token, not a shared all-powerful service account, so row-level access rules still hold.
@@ -127,6 +128,15 @@ Without a shared standard, every agent needs its own connector to every tool, ea
 | Client | The adapter inside the host; one connection per server | Built into the host, you rarely write it |
 | Server | A small program that exposes tools and data in the standard format | A server for Slack, Jira, a Postgres database, a GitHub repository |
 
+## Agent to agent: A2A
+
+MCP connects an agent to tools and data. When one agent hands a task to another, possibly built by another vendor on another framework, a second standard does the job: Agent2Agent (A2A). Google created it; the Linux Foundation hosts it next to MCP, as a complement rather than a rival.
+
+- Each agent publishes an Agent Card: who it is, what it can do, how to call it. Version 1.0, the first stable specification, signs these cards so the caller can check the agent's identity cryptographically.
+- A delegated task has a lifecycle the caller can follow, and each agent keeps its memory and tools to itself: you see results, not internals.
+- By April 2026 more than 150 organisations backed it, and Azure AI Foundry, Copilot Studio and Amazon Bedrock AgentCore Runtime supported it.
+- The rule from the MCP section holds: a signed card proves who is calling, not that the request is safe. Each agent still checks what it is allowed to do.
+
 :::callout Your turn
 Before reading the answer anywhere, count it. The question below gives you a small company with a handful of agents and tools. How many connectors would it need without a standard?
 :::
@@ -135,4 +145,5 @@ Before reading the answer anywhere, count it. The question below gives you a sma
 - An agent turns intent into calls to real systems. Every call is a request your code can check, limit and log.
 - Legacy systems break at agent speed: put middleware, rate limits and read-only access between the agent and the core.
 - MCP wraps each tool once for every agent, but it does not decide what an agent is allowed to do. That is your job.
+- A2A does for agent-to-agent calls what MCP does for tools: one standard way to find, call and trust another agent.
 :::

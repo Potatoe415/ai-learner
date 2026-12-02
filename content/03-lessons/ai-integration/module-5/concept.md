@@ -1,7 +1,7 @@
 ---
 kind: reading
-based_on: content/01-extracted/02_Modules/Module_5_Complete.md, content/01-extracted/02_Modules/Module_5_Complements.md
-based_on_hash: d88af238421e
+based_on: content/01-extracted/02_Modules/Module_5_Complete.md, content/01-extracted/02_Modules/Module_5_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md
+based_on_hash: ac4d4e30f795
 kicker: Concept · Maturity, business functions, Minimum Viable Agent
 title: Ship one small agent that works, not a big one that might
 bubble: Cap on. Today we ship something small that works.
@@ -73,7 +73,7 @@ A functional agent is built for one domain: its workflows, its systems, its rule
 | Supply chain | Spot a weather-induced delay | Query back-up suppliers, compare freight cost with downtime, prepare a PO for sign-off | Ordering on noisy signals with no human gate |
 
 :::callout Regulation
-Under the EU AI Act (Annex III), AI used for recruitment, hiring and promotion is high-risk: bias audits, logged human oversight, technical documentation and explainability come first, and the Act's fines reach up to €35 million or 7 % of global turnover. Internal HR FAQs, policy navigation and onboarding scheduling stay low-risk. That is where an HR first agent belongs. Module 7 goes deeper.
+Under the EU AI Act (Annex III), AI used for recruitment, hiring and promotion is high-risk: bias audits, logged human oversight, technical documentation and explainability come first, and breaking those duties can cost up to €15 million or 3 % of worldwide turnover (the €35 million or 7 % ceiling is for prohibited practices). Internal HR FAQs, policy navigation and onboarding scheduling stay low-risk. That is where an HR first agent belongs. Module 7 goes deeper.
 :::
 
 ## Health care: the hard case
