@@ -78,8 +78,8 @@ Front matter: `n`, `zone` (a zone key), `title`, `sub`, `units` (comma-separated
 
 ## kind: zone (`zones/<key>.md`)
 
-Front matter only: `key` (= file name), `name`, `range`, `sub`, `desc`, `boss`, `color`, `tint`, `line`, `mascot` (Plug, Ward, Cap or Loop).
+Front matter only: `key` (= file name), `name`, `range`, `sub`, `desc`, `boss`, `color`, `tint`, `line`, `mascot` (Plug, Ward, Cap or Loop), and for the trail overview: `goal` (one plain-language sentence), `think.1`, `think.2`, `think.3` (questions for leadership), `outcome` (what the learner holds at the end).
 
 ## kind: trail (`trail.md`)
 
-Front matter: `name`, `desc`, `zones` (zone keys, in display order). Body: `## Deliverables`, a table `| Title | Description | Module | Tint |` (cards on the profile page).
+Front matter: `name`, `desc`, `zones` (zone keys, in display order), `overview.title`, `overview.lead`, `overview.start`, `overview.end` (the one-view path at the top of `/trail`). Body: `## Deliverables`, a table `| Title | Description | Module | Tint |` (cards on the profile page).

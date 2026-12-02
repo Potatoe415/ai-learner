@@ -10,4 +10,9 @@ color: #0E7C7B
 tint: #DCEFEE
 line: rgba(14,124,123,0.5)
 mascot: Plug
+goal: Learn what an AI agent is, what it costs to run and how it connects to the tools you already have.
+think.1: Which workflow would pay back first?
+think.2: What will one finished task cost, in tokens and in people's time?
+think.3: Can our older systems keep up with an agent's pace?
+outcome: A first workflow, its cost and how it plugs in
 ---

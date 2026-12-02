@@ -18,6 +18,12 @@ export interface Zone {
   tint: string;
   line: string;
   mascot: "Plug" | "Ward" | "Cap" | "Loop";
+  /** Plain-language goal, for the one-view overview read by non-technical leaders. */
+  goal: string;
+  /** Three questions leadership should be able to answer after the zone. */
+  think: string[];
+  /** What the learner holds at the end of the zone. */
+  outcome: string;
 }
 
 export interface CourseModule {

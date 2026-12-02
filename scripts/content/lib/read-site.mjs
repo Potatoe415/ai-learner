@@ -285,17 +285,17 @@ export function readModule(doc) {
 const MASCOTS = ["Plug", "Ward", "Cap", "Loop"];
 
 export function readZone(doc) {
-  checkKeys(doc, "zone", ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "mascot"]);
+  checkKeys(doc, "zone", ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "mascot", "goal", "think.1", "think.2", "think.3", "outcome"]);
   if (doc.blocks.length) fail(doc, doc.blocks[0], "zone files hold only front matter");
   const mascot = fmGet(doc, "mascot");
   if (!MASCOTS.includes(mascot)) fail(doc, doc.fm.mascot, `mascot must be one of ${MASCOTS.join(", ")}`);
   const zone = {};
-  for (const k of ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line"]) zone[k] = fmGet(doc, k);
-  return { ...zone, mascot };
+  for (const k of ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "goal", "outcome"]) zone[k] = fmGet(doc, k);
+  return { ...zone, mascot, think: [1, 2, 3].map((i) => fmGet(doc, `think.${i}`)) };
 }
 
 export function readTrail(doc) {
-  checkKeys(doc, "trail", ["name", "desc", "zones"]);
+  checkKeys(doc, "trail", ["name", "desc", "zones", "overview.title", "overview.lead", "overview.start", "overview.end"]);
   const { head, groups } = byH2(doc.blocks);
   if (head.length) fail(doc, head[0], 'trail files hold only front matter and "## Deliverables"');
   const s = namedGroups(doc, groups, ["Deliverables"]);
@@ -304,7 +304,11 @@ export function readTrail(doc) {
     fail(doc, s.Deliverables.heading, '"## Deliverables" holds one table with the columns "Title | Description | Module | Tint"');
   }
   return {
-    trail: { name: fmGet(doc, "name"), desc: fmGet(doc, "desc") },
+    trail: {
+      name: fmGet(doc, "name"),
+      desc: fmGet(doc, "desc"),
+      overview: Object.fromEntries(["title", "lead", "start", "end"].map((k) => [k, fmGet(doc, `overview.${k}`)])),
+    },
     zoneKeys: fmGet(doc, "zones").split(",").map((z) => z.trim()),
     deliverables: t.rows.map(([title, desc, module, tint], k) => {
       if (!/^\d+$/.test(module)) fail(doc, { line: t.line + 2 + k }, "Module must be a module number");

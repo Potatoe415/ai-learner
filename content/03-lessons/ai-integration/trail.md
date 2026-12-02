@@ -5,6 +5,10 @@ based_on_hash: ec51e05e81f2
 name: AI integration in organisations
 desc: Learn applied agentic AI step by step, from the agent loop to your own adoption plan.
 zones: workshop, fortress, field, summit
+overview.title: Your path in one view
+overview.lead: Four stages take you from a first agent to an adoption plan you can defend in front of your board. Each stage ends with the questions leadership should be able to answer.
+overview.start: You, today
+overview.end: Your adoption plan
 ---
 ## Deliverables
 

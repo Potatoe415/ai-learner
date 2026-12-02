@@ -10,6 +10,7 @@ import { Nimbus, ZoneMascot } from "./characters";
 import { Flag } from "./icons";
 import { ModuleBadge, RankInsignia } from "./badges";
 import CompletionCircle from "./CompletionCircle";
+import JourneyOverview from "./JourneyOverview";
 import { MODULES, TRAIL, ZONES, getModule, modulesOfZone, requiredUnitsOf, type CourseModule, type Zone } from "@/lib/curriculum";
 import { unitMinutes } from "@/lib/lessons";
 import { RANKS, TRAIL_BONUS_POINTS, TRAIL_MAX_POINTS, moduleBonusPoints, moduleMaxPoints } from "@/lib/scoring";
@@ -111,6 +112,7 @@ export default function TrailView() {
 
   return (
     <main className="path-page">
+      <JourneyOverview />
       <aside className="path-card">
         <div className="row between" style={{ alignItems: "flex-start" }}>
           <Nimbus size={88} />
