@@ -6,7 +6,7 @@ Real examples: `content/03-lessons/ai-integration/module-1/` and `module-3/conce
 ## Common rules
 
 - Front matter between `---` lines, one `key: value` per line, values on one line. Keys are fixed per kind; unknown keys are errors.
-- Every file has `kind`, `based_on` (its inputs) and, once checked, `based_on_hash`. Zone files need no `based_on`.
+- Every file has `kind`, `based_on` (its inputs) and, once checked, `based_on_hash`.
 - A paragraph is consecutive non-empty lines (joined with a space). Separate blocks with a blank line.
 - Lists use `- `. A table needs a header row and a `|---|` row; write `\|` for a pipe inside a cell.
 - Containers: a line `:::name [label]`, the content, a line `:::`. They do not nest.
@@ -74,12 +74,8 @@ Interactive quiz that closes the Concept unit. Front matter: `kicker`, `next`, `
 
 ## kind: module (`module.md`)
 
-Front matter: `n`, `zone` (a zone key), `title`, `sub`, `units` (comma-separated, from History, Concept, Case study, Lab, Deliverable, in display order), `optional` (comma-separated subset of `units`, may be omitted: units that need code or coding knowledge; not needed for the badge, their points are a bonus, decision 0009), `badge.name`, `badge.how`, and for the one-view overview at the top of `/trail`, in plain words for non-technical readers: `overview.goal` (what the module is for, one sentence), `overview.ask` (the question leadership should be able to answer), `overview.outcome` (the document the learner leaves with). Body: `## Topics` (list).
-
-## kind: zone (`zones/<key>.md`)
-
-Front matter only: `key` (= file name), `name`, `range`, `sub`, `desc`, `boss`, `color`, `tint`, `line`, `mascot` (Plug, Ward, Cap or Loop).
+Front matter: `n`, `color` (accent colour, e.g. `#3B3FA8`), `mascot` (the module's guide: Plug, Ward, Cap or Loop), `title`, `sub`, `units` (comma-separated, from History, Concept, Case study, Lab, Deliverable, in display order), `optional` (comma-separated subset of `units`, may be omitted: units that need code or coding knowledge; not needed for the badge, their points are a bonus, decision 0009), `badge.name`, `badge.how`, and for the one-view overview at the top of `/trail`, in plain words for non-technical readers: `overview.goal` (what the module is for, one sentence), `overview.ask` (the question leadership should be able to answer), `overview.outcome` (the document the learner leaves with). Body: `## Topics` (list).
 
 ## kind: trail (`trail.md`)
 
-Front matter: `name`, `desc`, `zones` (zone keys, in display order), `overview.title`, `overview.lead`, `overview.start`, `overview.end` (the one-view path at the top of `/trail`). Body: `## Deliverables`, a table `| Title | Description | Module | Tint |` (cards on the profile page).
+Front matter: `name`, `desc`, `overview.title`, `overview.lead`, `overview.start`, `overview.end` (the one-view path at the top of `/trail`). Body: `## Deliverables`, a table `| Title | Description | Module | Tint |` (cards on the profile page).

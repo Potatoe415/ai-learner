@@ -3,7 +3,8 @@ kind: module
 based_on: content/01-extracted/02_Modules/Module_4_Complete.md, content/01-extracted/02_Modules/Module_4_Complements.md, content/02-library/ai-integration/module-4/agentic-security-standards.md
 based_on_hash: 54c7a76a1ffb
 n: 4
-zone: fortress
+color: #3B3FA8
+mascot: Ward
 title: Threats & NIST
 sub: Prompt injection, deepfakes, NIST CSF 2.0
 units: Concept, Case study, Lab, Deliverable

@@ -4,9 +4,8 @@ based_on: content/01-extracted/02_Modules/MIT_Agentic_AI_Master_Curriculum.md
 based_on_hash: ec51e05e81f2
 name: AI integration in organisations
 desc: Learn applied agentic AI step by step, from the agent loop to your own adoption plan.
-zones: workshop, fortress, field, summit
 overview.title: Your path in one view
-overview.lead: Eight modules in four stages take you from a first agent to an adoption plan you can defend in front of your board. Each module asks one question leadership should be able to answer, and leaves you with one document.
+overview.lead: Eight modules take you from a first agent to an adoption plan you can defend in front of your board. Each module asks one question leadership should be able to answer, and leaves you with one document.
 overview.start: You, today
 overview.end: Your adoption plan
 ---

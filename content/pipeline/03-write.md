@@ -7,10 +7,9 @@ Reads `content/02-library/` (or `content/01-extracted/` where the library does n
 ```
 content/03-lessons/
   <trail>/
-    trail.md                   name, description, zone order, deliverables shown on the profile
-    zones/<key>.md             one per zone
+    trail.md                   name, description, overview texts, deliverables shown on the profile
     module-<n>/
-      module.md                title, zone, units, badge, topics
+      module.md                title, colour, mascot, units, badge, overview texts, topics
       history.md               History unit (only if the module lists it)
       concept.md               Concept unit: a reading
       concept-quiz.md          optional: interactive quiz that closes the Concept unit

@@ -3,7 +3,8 @@ kind: module
 based_on: content/01-extracted/02_Modules/Module_7_Complete.md, content/01-extracted/02_Modules/Module_7_Complements.md, content/02-library/ai-integration/module-7/regulation-2026.md
 based_on_hash: f39cc698042d
 n: 7
-zone: summit
+color: #7A2E6E
+mascot: Loop
 title: Guardrails, governance & evals
 sub: Privacy law, hard guardrails, RAGAS, audit
 units: Concept, Case study, Lab, Deliverable

@@ -5,9 +5,9 @@ Reads `content/03-lessons/`. Writes `lib/generated/content.ts`. Script: `scripts
 ## What it does
 
 1. Parses every file with a small Markdown reader (`scripts/content/lib/markdown.mjs`): front matter, paragraphs, headings, lists, tables, fenced code, `:::` containers. No dependency.
-2. Validates each file against its kind (`scripts/content/lib/read-site.mjs`) and the trail as a whole: modules numbered 1 to N, every listed unit has its file, zones and deliverables point to things that exist.
+2. Validates each file against its kind (`scripts/content/lib/read-site.mjs`) and the trail as a whole: modules numbered 1 to N, every listed unit has its file, deliverables point to things that exist.
 3. Reports **every** error as `file:line: message`, then stops without writing anything.
-4. Writes `lib/generated/content.ts` (`TRAIL`, `ZONES`, `MODULES`, `DELIVERABLES`, `LESSONS`), typed against `lib/curriculum.ts` and `lib/lessons.ts`. The TypeScript compiler checks the result.
+4. Writes `lib/generated/content.ts` (`TRAIL`, `MODULES`, `DELIVERABLES`, `LESSONS`), typed against `lib/curriculum.ts` and `lib/lessons.ts`. The TypeScript compiler checks the result.
 
 ## Guarantees
 

@@ -1,19 +1,18 @@
 "use client";
 
-// Trail page, laid out like a Petit Path path page: a sticky trail card (start / resume), a summary of
-// points, level, badges and time, then a dashed timeline with one card per zone; each zone lists its
-// modules as badge rows (decision 0006 for the points and badges model).
+// Trail page, laid out like a Petit Path path page: the one-view overview, a sticky trail card (start / resume),
+// a summary of points, level, badges and time, then a dashed timeline with one card per module; each card
+// lists its units (decision 0006 for the points and badges model, 0010 for path > module > unit).
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { Nimbus, ZoneMascot } from "./characters";
-import { Flag } from "./icons";
+import { Nimbus, ModuleMascot } from "./characters";
 import { ModuleBadge, RankInsignia } from "./badges";
 import CompletionCircle from "./CompletionCircle";
 import JourneyOverview from "./JourneyOverview";
-import { MODULES, TRAIL, ZONES, getModule, modulesOfZone, requiredUnitsOf, type CourseModule, type Zone } from "@/lib/curriculum";
-import { unitMinutes } from "@/lib/lessons";
-import { RANKS, TRAIL_BONUS_POINTS, TRAIL_MAX_POINTS, moduleBonusPoints, moduleMaxPoints } from "@/lib/scoring";
+import { MODULES, TRAIL, getModule, isOptionalUnit, requiredUnitsOf, type CourseModule } from "@/lib/curriculum";
+import { unitMinutes, unitTitle } from "@/lib/lessons";
+import { RANKS, TRAIL_BONUS_POINTS, TRAIL_MAX_POINTS, maxUnitPoints, moduleBonusPoints, moduleMaxPoints } from "@/lib/scoring";
 import { useProgress } from "@/lib/progress";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -38,60 +37,56 @@ function useModuleRatio() {
   };
 }
 
-function ModuleRow({ mod }: { mod: CourseModule }) {
+function UnitRow({ mod, u }: { mod: CourseModule; u: number }) {
+  const p = useProgress();
+  const done = p.isUnitDone(mod.n, u);
+  const optional = isOptionalUnit(mod.n, u);
+  return (
+    <li className="mrow">
+      <CompletionCircle ratio={done ? 1 : 0} size={24} label={done ? "Done" : "Not done"} />
+      <div className="grow">
+        <p className="tag">{optional && <span className="optional-tag">Optional</span>}{mod.units[u]}</p>
+        <Link href={`/module/${mod.n}?unit=${u}`} className="mlink">{unitTitle(mod.n, u)}</Link>
+        <p className="mmeta">
+          {done ? `+${fmt(p.unitValue(mod.n, u))} points earned` : `+${fmt(maxUnitPoints(mod.n, u))} ${optional ? "bonus " : ""}points`} · {fmtMinutes(unitMinutes(mod.n, u))}
+        </p>
+      </div>
+    </li>
+  );
+}
+
+function ModuleCard({ mod, open: startOpen }: { mod: CourseModule; open: boolean }) {
   const p = useProgress();
   const ratio = useModuleRatio()(mod.n);
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const open = toggled ?? startOpen;
+  const id = useId();
   const done = p.isModuleDone(mod.n);
   const date = p.badgeDate(mod.n);
   const isCurrent = mod.n === p.currentModule && !done;
   const bonus = moduleBonusPoints(mod.n);
   const req = requiredUnitsOf(mod.n);
   return (
-    <li className="mrow">
-      <ModuleBadge module={mod.n} earned={done} size={44} />
-      <div className="grow">
-        <p className="tag">Module {mod.n} · Badge{isCurrent && <> · <b>Next up</b></>}</p>
-        <Link href={`/module/${mod.n}`} className="mlink">{mod.title}</Link>
-        <p className="msub">{mod.sub}. Badge: {mod.badge.name}.</p>
-        <p className="mmeta">
-          {done ? `+${fmt(p.modulePoints(mod.n))} points` : `+${fmt(moduleMaxPoints(mod.n))} points${bonus ? ` + ${fmt(bonus)} bonus` : ""}`} · {done && date ? `Completed ${fmtDate(date)}` : fmtMinutes(moduleMinutes(mod.n))}
-        </p>
-      </div>
-      <CompletionCircle ratio={ratio} size={28} label={`${req.filter((u) => p.isUnitDone(mod.n, u)).length}/${req.length} units`} />
-    </li>
-  );
-}
-
-function ZoneCard({ zone, index, open: startOpen }: { zone: Zone; index: number; open: boolean }) {
-  const p = useProgress();
-  const ratioOf = useModuleRatio();
-  const [toggled, setToggled] = useState<boolean | null>(null);
-  const open = toggled ?? startOpen;
-  const id = useId();
-  const mods = modulesOfZone(zone.key);
-  const badges = mods.filter((m) => p.isModuleDone(m.n)).length;
-  const ratio = mods.reduce((s, m) => s + ratioOf(m.n), 0) / mods.length;
-  const points = mods.reduce((s, m) => s + moduleMaxPoints(m.n), 0);
-  const minutes = mods.reduce((s, m) => s + moduleMinutes(m.n), 0);
-  return (
     <li>
-      <span className="tl-dot"><CompletionCircle ratio={ratio} size={32} label={`${badges}/${mods.length} badges`} /></span>
+      <span className="tl-dot"><CompletionCircle ratio={ratio} size={32} label={`${req.filter((u) => p.isUnitDone(mod.n, u)).length}/${req.length} units`} /></span>
       <article className="zcard">
         <div className="zhead">
-          <ZoneMascot who={zone.mascot} size={56} />
+          <ModuleBadge module={mod.n} earned={done} size={56} />
           <div className="grow">
-            <p className="tag" style={{ color: zone.color }}>Zone {index + 1}</p>
-            <h2>{zone.name}</h2>
-            <p className="zsub" style={{ color: zone.color }}>{zone.sub}</p>
-            <p className="zdesc">{zone.desc}</p>
+            <p className="tag" style={{ color: mod.color }}>Module {mod.n}{isCurrent && <> · <b className="next-up">Next up</b></>}</p>
+            <h2><Link href={`/module/${mod.n}`} className="zlink">{mod.title}</Link></h2>
+            <p className="zsub" style={{ color: mod.color }}>{mod.sub}</p>
+            <p className="zdesc">Badge: {mod.badge.name}. {mod.badge.how}</p>
           </div>
+          <ModuleMascot who={mod.mascot} size={48} />
         </div>
-        <p className="zmeta"><span className="gain">+{fmt(points)} points</span> · {fmtMinutes(minutes)} · {mods.length} {mods.length === 1 ? "module" : "modules"}</p>
-        <p className="zboss"><Flag />{zone.boss}</p>
+        <p className="zmeta">
+          <span className="gain">{done ? `+${fmt(p.modulePoints(mod.n))} points` : `+${fmt(moduleMaxPoints(mod.n))} points${bonus ? ` + ${fmt(bonus)} bonus` : ""}`}</span> · {done && date ? `Completed ${fmtDate(date)}` : fmtMinutes(moduleMinutes(mod.n))} · {mod.units.length} units
+        </p>
         <button type="button" className="ztoggle" aria-expanded={open} aria-controls={id} onClick={() => setToggled(!open)}>
-          {open ? "Hide modules" : `Show ${mods.length} ${mods.length === 1 ? "module" : "modules"}`}
+          {open ? "Hide units" : `Show ${mod.units.length} units`}
         </button>
-        {open && <ul id={id} className="mrows">{mods.map((m) => <ModuleRow key={m.n} mod={m} />)}</ul>}
+        {open && <ul id={id} className="mrows">{mod.units.map((_, u) => <UnitRow key={u} mod={mod} u={u} />)}</ul>}
       </article>
     </li>
   );
@@ -106,8 +101,8 @@ export default function TrailView() {
   const pct = Math.round((unitsDone / unitsTotal) * 100);
   const minutesLeft = MODULES.reduce((sum, m) => sum + requiredUnitsOf(m.n).reduce((s, u) => s + (p.isUnitDone(m.n, u) ? 0 : unitMinutes(m.n, u)), 0), 0);
   const finished = doneCount === MODULES.length;
-  // The zone of the current module starts open, as the first unit does on Petit Path.
-  const openZone = finished ? ZONES[0].key : current.zone;
+  // The current module starts open, as the first unit does on Petit Path.
+  const openModule = finished ? 0 : current.n;
   const firstOpen = current.units.findIndex((_, u) => !p.isUnitDone(current.n, u));
 
   return (
@@ -143,8 +138,8 @@ export default function TrailView() {
         </div>
       </section>
 
-      <ol className="tl" aria-label="Zones">
-        {ZONES.map((zone, i) => <ZoneCard key={zone.key} zone={zone} index={i} open={zone.key === openZone} />)}
+      <ol className="tl" aria-label="Modules">
+        {MODULES.map((m) => <ModuleCard key={m.n} mod={m} open={m.n === openModule} />)}
         <li>
           <span className="tl-dot"><CompletionCircle ratio={finished ? 1 : 0} size={32} label={finished ? "Trail complete" : "Not reached yet"} /></span>
           <section className="summit">

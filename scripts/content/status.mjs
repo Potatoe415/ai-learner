@@ -30,8 +30,7 @@ function frontMatter(text) {
 function inputsOf(file, fm) {
   const problems = [];
   const inputs = (fm.based_on ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  // Trail-level settings (zones) have no source; everything else must say what it is based on.
-  if (!inputs.length) return { inputs, hash: null, problems: fm.kind === "zone" ? [] : ["no based_on"] };
+  if (!inputs.length) return { inputs, hash: null, problems: ["no based_on"] };
   const own = stageOf(file);
   for (const input of inputs) {
     if (!existsSync(abs(input))) problems.push(`input not found: ${input}`);

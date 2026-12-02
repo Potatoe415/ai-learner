@@ -3,7 +3,8 @@ kind: module
 based_on: content/01-extracted/02_Modules/Module_1_Complete.md, content/01-extracted/02_Modules/Module_1_Complements.md
 based_on_hash: d519e1e257a1
 n: 1
-zone: workshop
+color: #0E7C7B
+mascot: Plug
 title: Foundations & the token meter
 sub: The history of AI, the agent loop, models and what they cost
 units: History, Concept, Case study, Lab, Deliverable

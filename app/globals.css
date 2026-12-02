@@ -112,7 +112,6 @@ button.pill.gold:hover { filter: brightness(1.1); }
 .snav-trail:hover { background: rgba(31, 42, 68, 0.05); }
 .snav-trail.on { background: var(--brand-soft); color: var(--brand); }
 .snav-group { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
-.snav-zone { padding: 2px 8px; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .snav-units { margin: 2px 0 6px 22px; padding-left: 8px; border-left: 1px solid rgba(31, 42, 68, 0.1); }
 .snav-unit { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border-radius: 8px; font-size: 13px; color: var(--body); }
 a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
@@ -147,7 +146,7 @@ a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
 .mbadge.locked svg:first-child { opacity: 0.35; filter: grayscale(1); }
 .mbadge .seal { position: absolute; right: -2px; bottom: -2px; }
 
-/* Trail page (components/TrailView.tsx): path card + summary, then a dashed timeline of zones. */
+/* Trail page (components/TrailView.tsx): overview, path card + summary, then a dashed timeline of modules. */
 .path-page { max-width: 1152px; margin: 0 auto; padding: 24px 16px 72px; display: grid; gap: 24px; }
 .path-card { position: relative; height: fit-content; background: var(--card); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
 .path-card h1 { font-weight: 900; font-size: 30px; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
@@ -172,6 +171,9 @@ a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
 .zhead .grow { flex: 1; min-width: 0; }
 .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .zcard h2 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.zlink { color: var(--ink); }
+.zlink:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+.zcard .tag .next-up { color: var(--accent); }
 .zcard .zsub { font-size: 14px; font-weight: 600; }
 .zcard .zdesc { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--body); }
 .zmeta { margin-top: 12px; font-size: 14px; font-weight: 500; color: var(--muted); }
@@ -196,7 +198,7 @@ a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
 .summit .col { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .summit h2 { font-size: 20px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .summit p { font-size: 14px; line-height: 1.5; color: var(--body); text-wrap: pretty; }
-/* One-view overview at the top of /trail, for non-technical readers: the 8 modules on a path, grouped by zone. */
+/* One-view overview at the top of /trail, for non-technical readers: the 8 modules on a path. */
 .journey { container-type: inline-size; background: var(--card); border-radius: 24px; padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 24px; }
 .jr-head { max-width: 68ch; display: flex; flex-direction: column; gap: 8px; }
 .jr-head h2 { font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
@@ -206,12 +208,7 @@ a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
 .jr-end { display: flex; align-items: center; gap: 10px; margin-left: -50px; font-size: 14px; font-weight: 700; color: var(--brand); }
 .jr-flag { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
 .jr-flag svg path { stroke: #fff; }
-.jr-row, .jr-zone { display: flex; flex-direction: column; gap: 16px; }
-.jr-row { gap: 20px; }
-.jr-zone ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
-.jr-band { display: flex; align-items: center; gap: 10px; margin-left: -54px; font-size: 14px; color: var(--zc); }
-.jr-band .character { flex: none; border-radius: 50%; background: var(--zt); border: 3px solid var(--card); box-sizing: content-box; }
-.jr-band b { font-size: 16px; color: var(--ink); margin-right: 4px; }
+.jr-row { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
 .jr-stop { position: relative; display: flex; align-items: flex-start; gap: 14px; }
 .jr-pin { flex: none; margin-left: -58px; border-radius: 50%; background: var(--card); padding: 4px; }
 .jr-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -221,7 +218,7 @@ a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
 .jr-body h3 a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
 .jr-goal { font-size: 14px; line-height: 1.45; color: var(--body); text-wrap: pretty; }
 .jr-ask { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--zc); text-wrap: pretty; }
-.jr-out { margin-top: 4px; display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--zt); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.jr-out { margin-top: 4px; display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--zc) 12%, var(--card)); font-size: 14px; line-height: 1.35; color: var(--ink); }
 .jr-out svg { margin-top: 1px; }
 .jr-out b { display: block; font-size: 12px; color: var(--zc); }
 @container (min-width: 960px) {
@@ -229,11 +226,8 @@ a.snav-unit:hover { background: rgba(31, 42, 68, 0.05); }
   .jr-track { margin: 0; padding: 0; border: 0; gap: 28px; }
   .jr-end { margin: 0; }
   .jr-finish { align-self: flex-end; flex-direction: row-reverse; }
-  .jr-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; }
-  .jr-zone, .jr-zone ol { display: contents; }
-  .jr-band { grid-row: 1; margin: 0 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--zt); }
-  .jr-band .character { border: 0; background: var(--card); }
-  .jr-stop { grid-row: 2; flex-direction: column; align-items: center; gap: 0; padding: 0 12px; text-align: center; }
+  .jr-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .jr-stop { flex-direction: column; align-items: center; gap: 0; padding: 0 12px; text-align: center; }
   .jr-seg { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 112px; overflow: visible; }
   .jr-seg path { fill: none; stroke: var(--brand-soft); stroke-width: 5; stroke-dasharray: 1 11; stroke-linecap: round; }
   .jr-pin { position: relative; margin: calc(var(--py) - 32px) 0 0; }

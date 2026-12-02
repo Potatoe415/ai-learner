@@ -1,30 +1,19 @@
 // Course structure for Agent Path, on the Trailhead model (decision 0006):
-// one trail -> zones -> modules -> units. Each module earns one badge; points and badges give the learner's rank.
+// one trail -> modules -> units. Each module earns one badge; points and badges give the learner's rank.
 // Types and helpers only. The data comes from content/03-lessons/ through the content pipeline (decision 0008):
 // edit the Markdown, never lib/generated/.
 
-import { DELIVERABLES, MODULES, TRAIL, ZONES } from "./generated/content";
+import { DELIVERABLES, MODULES, TRAIL } from "./generated/content";
 
-export { DELIVERABLES, MODULES, TRAIL, ZONES };
-
-export interface Zone {
-  key: string;
-  name: string;
-  range: string;
-  sub: string;
-  desc: string;
-  boss: string;
-  color: string;
-  tint: string;
-  line: string;
-  mascot: "Plug" | "Ward" | "Cap" | "Loop";
-}
+export { DELIVERABLES, MODULES, TRAIL };
 
 export interface CourseModule {
   /** Module number, 1 to N without gaps (checked by the content build). */
   n: number;
-  /** Key of the module's zone. */
-  zone: string;
+  /** Accent colour of the module (tags, mascot, overview). */
+  color: string;
+  /** Guide character of the module (components/characters.tsx). */
+  mascot: "Plug" | "Ward" | "Cap" | "Loop";
   title: string;
   sub: string;
   /** Key topics of the module. */
@@ -54,7 +43,5 @@ export const isOptionalUnit = (n: number, u: number) => {
 };
 /** Indexes of the units module `n` needs for its badge. */
 export const requiredUnitsOf = (n: number) => unitsOf(n).map((_, u) => u).filter((u) => !isOptionalUnit(n, u));
-export const getZone = (key: string) => ZONES.find((z) => z.key === key)!;
-export const modulesOfZone = (key: string) => MODULES.filter((m) => m.zone === key);
 
 export interface Deliverable { title: string; desc: string; module: number; tint: string }

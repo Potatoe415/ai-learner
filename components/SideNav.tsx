@@ -1,7 +1,7 @@
 "use client";
 
 // App shell: a light site header on every page (logo, site title, profile button) and, inside a trail
-// only (/trail and /module/*), a collapsible side menu with the trail name and its modules grouped by zone.
+// only (/trail and /module/*), a collapsible side menu with the trail name, its modules and their units.
 // Desktop: expanded or collapsed to an icon rail (choice saved in localStorage). Mobile: a drawer.
 
 import Link from "next/link";
@@ -12,13 +12,11 @@ import { Chevron, Close, MapIcon, MenuIcon, UserIcon } from "./icons";
 import { ModuleBadge } from "./badges";
 import Breadcrumb from "./Breadcrumb";
 import CompletionCircle from "./CompletionCircle";
-import { MODULES, TRAIL, ZONES, isOptionalUnit, requiredUnitsOf, unitsOf, type CourseModule } from "@/lib/curriculum";
+import { MODULES, TRAIL, isOptionalUnit, requiredUnitsOf, unitsOf, type CourseModule } from "@/lib/curriculum";
 import { useProgress } from "@/lib/progress";
 
 const COLLAPSED_KEY = "agent-path:nav-collapsed";
 
-/** Module groups as shown in the menu: one per zone. */
-const GROUPS = ZONES.map((z) => ({ key: z.key, label: z.name, color: z.color, modules: MODULES.filter((m) => m.zone === z.key) }));
 
 interface Active {
   path: string;
@@ -100,12 +98,9 @@ function NavBody({ collapsed, onNavigate, unit }: BodyProps & { unit: number | n
     <>
       <nav aria-label={`Trail: ${TRAIL.name}`} className="snav-sec">
         <TrailLink active={active.path === "/trail"} collapsed={collapsed} onNavigate={onNavigate} />
-        {GROUPS.map((g) => (
-          <div key={g.key} className="snav-group">
-            {!collapsed && <span className="snav-zone" style={{ color: g.color }}>{g.label}</span>}
-            <ul>{g.modules.map((m) => <ModuleItem key={m.n} mod={m} collapsed={collapsed} active={active} onNavigate={onNavigate} />)}</ul>
-          </div>
-        ))}
+        <div className="snav-group">
+          <ul>{MODULES.map((m) => <ModuleItem key={m.n} mod={m} collapsed={collapsed} active={active} onNavigate={onNavigate} />)}</ul>
+        </div>
       </nav>
     </>
   );

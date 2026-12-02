@@ -1,14 +1,14 @@
 "use client";
 
-// Module page, like a Petit Path module page: the badge and its points, the zone guide pointing at
+// Module page, like a Petit Path module page: the badge and its points, the module's guide pointing at
 // the next unit, then the module's units as lesson rows (start, continue, replay).
 
 import Link from "next/link";
-import { ZoneMascot } from "./characters";
+import { ModuleMascot } from "./characters";
 import { ModuleBadge } from "./badges";
 import CompletionCircle from "./CompletionCircle";
 import { fmtMinutes } from "./TrailView";
-import { getModule, getZone, isOptionalUnit, requiredUnitsOf } from "@/lib/curriculum";
+import { getModule, isOptionalUnit, requiredUnitsOf } from "@/lib/curriculum";
 import { unitMinutes, unitTitle } from "@/lib/lessons";
 import { maxUnitPoints, moduleBonusPoints, moduleMaxPoints } from "@/lib/scoring";
 import { useProgress } from "@/lib/progress";
@@ -16,7 +16,6 @@ import { useProgress } from "@/lib/progress";
 export default function ModuleOverview({ module }: { module: number }) {
   const p = useProgress();
   const mod = getModule(module)!;
-  const zone = getZone(mod.zone);
   const done = p.isModuleDone(module);
   // Recommended next: the first required unit not done, else the first optional one.
   const next = requiredUnitsOf(module).find((u) => !p.isUnitDone(module, u)) ?? mod.units.findIndex((_, u) => !p.isUnitDone(module, u));
@@ -29,7 +28,7 @@ export default function ModuleOverview({ module }: { module: number }) {
       <header className="mod-head">
         <ModuleBadge module={module} earned={done} size={72} />
         <div className="grow">
-          <p className="tag" style={{ color: zone.color }}>Module {module} · {zone.name}</p>
+          <p className="tag" style={{ color: mod.color }}>Module {module}</p>
           <h1>{mod.title}</h1>
           <p>{mod.sub}. Badge: <b>{mod.badge.name}</b>.</p>
           <p style={{ marginTop: 4 }}>
@@ -41,7 +40,7 @@ export default function ModuleOverview({ module }: { module: number }) {
       </header>
 
       <div className="guide">
-        <ZoneMascot who={zone.mascot} size={64} />
+        <ModuleMascot who={mod.mascot} size={64} />
         <p>{done ? `Badge earned: ${mod.badge.name}. Replay any unit when you like.` : `Next up: ${mod.units[next]}. Let's go!`}</p>
       </div>
 

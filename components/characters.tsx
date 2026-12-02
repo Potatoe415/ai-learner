@@ -47,7 +47,7 @@ export function Nimbus({ size = 120 }: { size?: number }) {
   return <Character who="Nimbus" size={size} />;
 }
 
-/** The guide of a zone (`Zone["mascot"]` in lib/curriculum.ts). */
-export function ZoneMascot({ who, size = 120, mood }: { who: "Plug" | "Ward" | "Cap" | "Loop"; size?: number; mood?: LoopMood }) {
+/** The guide of a module (`CourseModule["mascot"]` in lib/curriculum.ts). */
+export function ModuleMascot({ who, size = 120, mood }: { who: "Plug" | "Ward" | "Cap" | "Loop"; size?: number; mood?: LoopMood }) {
   return <Character who={who} size={size} mood={mood} />;
 }

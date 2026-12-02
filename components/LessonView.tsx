@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
-import { Loop, ZoneMascot } from "./characters";
+import { Loop, ModuleMascot } from "./characters";
 import { Arrow, Check, Close } from "./icons";
 import ModuleOverview from "./ModuleOverview";
 import { ModuleBadge } from "./badges";
 import BadgeCelebration from "./BadgeCelebration";
-import { getModule, getZone, isOptionalUnit, requiredUnitsOf, unitsOf, type UnitKind } from "@/lib/curriculum";
+import { getModule, isOptionalUnit, requiredUnitsOf, unitsOf, type UnitKind } from "@/lib/curriculum";
 import { LESSONS, unitContent, type ConceptQuiz, type LessonContent } from "@/lib/lessons";
 import { DeliverableStepView, LabStepView, CaseStudyStep, ReadingStep } from "./LessonSteps";
 import { useProgress } from "@/lib/progress";
@@ -120,8 +120,7 @@ export function LessonFromUrl({ module }: { module: number }) {
 export default function LessonView({ module, startUnit }: { module: number; startUnit: number | null }) {
   const p = useProgress();
   const mod = getModule(module)!;
-  const zone = getZone(mod.zone);
-  const color = zone.color;
+  const color = mod.color;
   // Every module 1-8 has content (lib/lessons.ts); a missing unit would be a content bug.
   const content = LESSONS[module] ?? {};
   const units = unitsOf(module);
@@ -207,7 +206,7 @@ export default function LessonView({ module, startUnit }: { module: number; star
           <>
             <div className="mascot sticky" style={{ flex: "0 1 180px" }}>
               <div className="bubble white">{bubbleOf(content, kind)}</div>
-              <ZoneMascot who={zone.mascot} size={LESSON_MASCOT} mood={unitDone ? "cheer" : "think"} />
+              <ModuleMascot who={mod.mascot} size={LESSON_MASCOT} mood={unitDone ? "cheer" : "think"} />
             </div>
             <div key={unit} style={{ flex: "1 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
               {optional && (

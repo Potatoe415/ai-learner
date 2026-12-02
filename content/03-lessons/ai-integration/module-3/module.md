@@ -3,7 +3,8 @@ kind: module
 based_on: content/01-extracted/02_Modules/Module_3_Complete.md, content/01-extracted/02_Modules/Module_3_Complements.md, content/02-library/ai-integration/module-3/agent-protocols.md
 based_on_hash: daa681087e3e
 n: 3
-zone: workshop
+color: #0E7C7B
+mascot: Plug
 title: The universal plug
 sub: Tools, MCP, legacy systems, circuit breakers
 units: Concept, Case study, Lab, Deliverable

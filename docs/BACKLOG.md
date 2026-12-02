@@ -3,7 +3,7 @@
 Current work only. Completed work lives in git history.
 
 ## Now
-- [ ] Review the trail and profile pages, the 4 zones, rank names and thresholds (decisions 0006, 0007).
+- [ ] Review the trail and profile pages, rank names and thresholds (decisions 0006, 0007, 0010).
 - [ ] Confirm the proposed updates to `docs/PRODUCT.md` and `docs/ARCHITECTURE.md` for the 8-module trail.
 - [ ] Review the rewritten lesson content of modules 1 to 8 (decision 0007; coverage in `content/coverage.md`).
 - [ ] Confirm the inferred parts of `docs/PRODUCT.md`, `docs/ARCHITECTURE.md` and `docs/SECURITY.md`.

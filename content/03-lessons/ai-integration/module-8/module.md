@@ -3,7 +3,8 @@ kind: module
 based_on: content/01-extracted/02_Modules/Module_8_Complete.md, content/01-extracted/02_Modules/Module_8_Complements.md
 based_on_hash: 6fa4edd8c432
 n: 8
-zone: summit
+color: #7A2E6E
+mascot: Loop
 title: Ethics & personal project
 sub: Workforce, fairness, accountability, adoption plan
 units: Concept, Case study, Lab, Deliverable

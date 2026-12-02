@@ -259,7 +259,7 @@ export function readConceptQuiz(doc) {
 export const UNIT_KINDS = ["History", "Concept", "Case study", "Lab", "Deliverable"];
 
 export function readModule(doc) {
-  checkKeys(doc, "module", ["n", "zone", "title", "sub", "units", "optional", "badge.name", "badge.how", "overview.goal", "overview.ask", "overview.outcome"]);
+  checkKeys(doc, "module", ["n", "color", "mascot", "title", "sub", "units", "optional", "badge.name", "badge.how", "overview.goal", "overview.ask", "overview.outcome"]);
   const units = fmGet(doc, "units").split(",").map((u) => u.trim());
   for (const u of units) if (!UNIT_KINDS.includes(u)) fail(doc, doc.fm.units, `unknown unit "${u}" (allowed: ${UNIT_KINDS.join(", ")})`);
   if (new Set(units).size !== units.length) fail(doc, doc.fm.units, "a unit kind appears twice");
@@ -272,7 +272,8 @@ export function readModule(doc) {
   const s = namedGroups(doc, groups, ["Topics"]);
   return {
     n: fmInt(doc, "n"),
-    zone: fmGet(doc, "zone"),
+    color: fmGet(doc, "color"),
+    mascot: readMascot(doc),
     title: fmGet(doc, "title"),
     sub: fmGet(doc, "sub"),
     units,
@@ -285,18 +286,15 @@ export function readModule(doc) {
 
 const MASCOTS = ["Plug", "Ward", "Cap", "Loop"];
 
-export function readZone(doc) {
-  checkKeys(doc, "zone", ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line", "mascot"]);
-  if (doc.blocks.length) fail(doc, doc.blocks[0], "zone files hold only front matter");
+/** The module's guide character (`CourseModule["mascot"]` in lib/curriculum.ts). */
+function readMascot(doc) {
   const mascot = fmGet(doc, "mascot");
   if (!MASCOTS.includes(mascot)) fail(doc, doc.fm.mascot, `mascot must be one of ${MASCOTS.join(", ")}`);
-  const zone = {};
-  for (const k of ["key", "name", "range", "sub", "desc", "boss", "color", "tint", "line"]) zone[k] = fmGet(doc, k);
-  return { ...zone, mascot };
+  return mascot;
 }
 
 export function readTrail(doc) {
-  checkKeys(doc, "trail", ["name", "desc", "zones", "overview.title", "overview.lead", "overview.start", "overview.end"]);
+  checkKeys(doc, "trail", ["name", "desc", "overview.title", "overview.lead", "overview.start", "overview.end"]);
   const { head, groups } = byH2(doc.blocks);
   if (head.length) fail(doc, head[0], 'trail files hold only front matter and "## Deliverables"');
   const s = namedGroups(doc, groups, ["Deliverables"]);
@@ -310,7 +308,6 @@ export function readTrail(doc) {
       desc: fmGet(doc, "desc"),
       overview: Object.fromEntries(["title", "lead", "start", "end"].map((k) => [k, fmGet(doc, `overview.${k}`)])),
     },
-    zoneKeys: fmGet(doc, "zones").split(",").map((z) => z.trim()),
     deliverables: t.rows.map(([title, desc, module, tint], k) => {
       if (!/^\d+$/.test(module)) fail(doc, { line: t.line + 2 + k }, "Module must be a module number");
       return { title, desc, module: Number(module), tint };
